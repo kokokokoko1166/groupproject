@@ -95,6 +95,14 @@ th{font-size:12.5px;color:var(--muted);font-weight:500}
 .rec .tags{display:flex;gap:6px;flex-wrap:wrap}
 .rec p{margin:0}
 ol.howto{margin:0;padding-left:1.3em;font-size:14px}
+.insight{white-space:pre-wrap;margin-top:12px;padding:14px;border-radius:10px;background:#F2F6F3;border:1px dashed var(--accent)}
+details.sent{margin-top:10px;font-size:13px;color:var(--muted)}
+details.sent pre{white-space:pre-wrap;background:var(--chip);padding:10px;border-radius:8px;font:inherit;margin:6px 0 0}
+.skill h2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.skill .who{font-size:13px;font-weight:400;color:var(--muted)}
+.skill p{margin:4px 0}
+.skill .tag.md{background:#E3F1EA;color:#1F5A44}
+.skill .tag.fb{background:#FBEFD9;color:#7A5410}
 footer{font-size:12.5px;color:var(--muted);padding:10px 0 40px}
 @media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.stats-grid{grid-template-columns:1fr}}
 @media print{header,nav,.kpis,footer,.no-print{display:none!important}section{padding:0}#reportText{border:0;min-height:0}}
@@ -123,6 +131,7 @@ footer{font-size:12.5px;color:var(--muted);padding:10px 0 40px}
     <button role="tab" data-tab="list" aria-selected="false">紀錄列表</button>
     <button role="tab" data-tab="report" aria-selected="false">產生正式紀錄</button>
     <button role="tab" data-tab="stats" aria-selected="false">統計</button>
+    <button role="tab" data-tab="skills" aria-selected="false">🧩 Skills</button>
     <button role="tab" data-tab="settings" aria-selected="false">⚙ AI 設定</button>
   </nav>
 
@@ -212,6 +221,19 @@ footer{font-size:12.5px;color:var(--muted);padding:10px 0 40px}
       <div class="card"><h2>紀錄最多的學生（前 5 名）</h2><div class="bars" id="sSeat"></div></div>
       <div class="card"><h2>處理方式</h2><div class="bars" id="sAction"></div></div>
     </div>
+    <div class="card">
+      <h2>✨ AI 班級觀察摘要 <span class="hint" style="font-weight:400">（Skill 5：只送出統計數字與座號，不含姓名與事件原文）</span></h2>
+      <button class="btn ai" id="aiStatsBtn" type="button">✨ AI 班級觀察摘要</button>
+      <p class="status" id="statsStatus" hidden></p>
+      <div class="insight" id="statsInsight" hidden></div>
+      <details class="sent"><summary>查看會送給 AI 的統計資料</summary><pre id="statsData"></pre></details>
+    </div>
+  </section>
+
+  <!-- ===== 分頁 5：Skills（每位組員負責一個 AI Skill） ===== -->
+  <section data-tab="skills" hidden>
+    <p class="hint" style="margin-bottom:12px">每位組員負責一個 Skill。Skill 的提示詞寫在 <code>skills/各 Skill 資料夾/SKILL.md</code>，網頁開啟時自動讀取，修改 SKILL.md 就能調整 AI 的行為，不用改程式。</p>
+    <div id="skillList"></div>
   </section>
 
   <section data-tab="settings" hidden>
@@ -475,6 +497,58 @@ const RULES = '規則：只能根據老師提供的內容，不可加入沒提�
 function cleanSpoken(t) { return t.replace(/\s+/g, ' ').trim(); }
 function stripNames(t) { ROSTER.forEach(function (n) { t = t.split(n).join('同學'); }); return t; } // 送出前把名單上的姓名換掉
 
+/* ===== Skills：每位組員負責一個 AI 功能，提示詞寫在 skills/＊/SKILL.md =====
+   網頁開啟時讀取各 SKILL.md 裡 ```prompt 區塊；讀不到時（例如直接雙擊開啟檔案）改用下面的內建備用提示詞。
+   修改提示詞時，請改 SKILL.md，並把這裡的備用內容同步更新。 */
+const SKILLS = {
+  polish: { dir: '01-event-polish', title: 'Skill 1：事件文字潤飾', where: '快速記錄 → ✨ 再潤飾一次',
+    prompt: '請把下面這段國小教師的學生行為事件描述，潤飾成正式、簡潔的紀錄文字（以「該生」開頭、1～3 句）。{{RULES}}只輸出潤飾後的文字。\n原文：「{{TEXT}}」' },
+  photo: { dir: '02-photo-reading', title: 'Skill 2：照片／手寫便條辨識', where: '快速記錄 → 📷 拍照／上傳',
+    prompt: '老師另外附了一張照片（可能是手寫便條、聯絡簿或現場照片）。請讀出照片中與事件有關的文字（時間、節次、經過、處理方式），和老師的描述合併判斷；兩者不一致時以老師的描述為準。照片中若出現姓名、臉部或其他可辨識個人的特徵，一律不要寫進結果。' },
+  classify: { dir: '03-event-classify', title: 'Skill 3：事件分類與欄位擷取', where: '快速記錄 → ✨ AI 整理成正式紀錄',
+    prompt: '你是協助國小教師整理學生行為事件紀錄的助手。老師用口語快速記下一件事，請整理成 JSON。{{RULES}}{{KNOWN}}{{PHOTO}}\n欄位：period（只能是 {{PERIODS}} 之一；老師的內容沒提到就填 null）；type（只能是 {{TYPES}} 之一）；action（只能是 {{ACTIONS}} 之一，沒提到填 null）；notifyParent（有提到通知或聯絡家長填 true，否則 false）；note（把事件改寫成正式紀錄文字：以「該生」開頭、1～3 句、包含經過與處理）。\n只輸出 JSON。\n老師的描述：「{{TEXT}}」' },
+  report: { dir: '04-counseling-report', title: 'Skill 4：輔導紀錄撰寫', where: '產生正式紀錄 → ✨ AI 撰寫教師觀察與建議',
+    prompt: '你是協助國小導師撰寫學生輔導紀錄的助手。根據以下事件紀錄，撰寫「教師觀察與後續追蹤」段落，分成兩小段：（一）教師觀察：客觀歸納事件的模式（例如常發生的時段、類型、頻率變化），2～4 句；（二）後續輔導建議：2～3 點具體、可執行的做法，用「1. 2. 3.」列出。{{RULES}}不要使用標題符號或 Markdown，只輸出這兩小段文字。\n事件紀錄：\n{{FACTS}}' },
+  insight: { dir: '05-class-insight', title: 'Skill 5：班級行為數據分析', where: '統計 → ✨ AI 班級觀察摘要',
+    prompt: '你是協助國小導師做班級經營的助手。以下是全班學生行為事件紀錄的統計數據。請參考正向行為支持（PBIS）三級預防的觀念，撰寫兩小段：（一）數據觀察：指出最值得老師注意的 2～3 個模式（例如集中的時段、事件類型、近期變化），3～4 句；（二）班級經營建議：2～3 點具體、可在班上執行的預防或調整做法，用「1. 2. 3.」列出，先寫全班層級的做法，再寫個別學生。{{RULES}}這段是全班摘要，提到個別學生時用座號（例如「3 號」）代替「該生」，不寫姓名。數字只能引用下面提供的數據，不可自行計算比例或推測原因。不要使用標題符號或 Markdown，只輸出這兩小段文字。\n統計數據：\n{{STATS}}' }
+};
+const REPO_URL = 'https://github.com/kokokokoko1166/groupproject/blob/main/skills/';
+function parseSkill(md) {
+  const prompt = md.match(/```prompt\r?\n([\s\S]*?)\r?\n```/);
+  const title = md.match(/^# (.+)$/m);
+  const author = md.match(/\*\*負責組員：\*\*\s*(.+)/);
+  const desc = md.match(/^description:\s*(.+)$/m);
+  return { prompt: prompt && prompt[1].trim(), title: title && title[1].trim(), author: author && author[1].trim(), desc: desc && desc[1].trim() };
+}
+const skillsReady = Promise.all(Object.keys(SKILLS).map(async function (id) {
+  const s = SKILLS[id]; s.source = 'fallback';
+  try {
+    const res = await fetch('skills/' + s.dir + '/SKILL.md', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const p = parseSkill(await res.text());
+    if (!p.prompt) return;
+    s.prompt = p.prompt; s.source = 'md';
+    if (p.title) s.title = p.title;
+    if (p.author) s.author = p.author;
+    if (p.desc) s.desc = p.desc;
+  } catch (e) {}
+})).then(renderSkills);
+async function skillPrompt(id, vars) {
+  // 把 SKILL.md 提示詞中的 {{變數}} 換成實際內容
+  await skillsReady;
+  return SKILLS[id].prompt.replace(/\{\{(\w+)\}\}/g, function (m, k) { return vars[k] != null ? vars[k] : ''; });
+}
+function renderSkills() {
+  $('skillList').innerHTML = Object.keys(SKILLS).map(function (id) {
+    const s = SKILLS[id];
+    return '<div class="card skill"><h2><span>' + esc(s.title) + '</span><span class="who">負責組員：' + esc(s.author || '（待填）') + '</span></h2>' +
+      (s.desc ? '<p>' + esc(s.desc) + '</p>' : '') +
+      '<p class="hint">使用位置：' + esc(s.where) + '</p>' +
+      '<p class="hint"><span class="tag ' + (s.source === 'md' ? 'md">已從 SKILL.md 載入' : 'fb">使用內建備用提示詞') + '</span>　' +
+      '<a href="' + REPO_URL + s.dir + '/SKILL.md" target="_blank" rel="noopener">查看 SKILL.md</a></p></div>';
+  }).join('');
+}
+
 function ruleParse(text) {
   // 沒有 AI 金鑰時的簡易規則辨識（不會潤飾文字）
   const out = { period: null, type: null, action: null, notifyParent: false };
@@ -512,12 +586,12 @@ $('aiParseBtn').addEventListener('click', async function () {
   const btn = this; btn.disabled = true; btn.textContent = '✨ 整理中…';
   try {
     const known = '老師已選：' + (form.type ? '事件類型＝' + form.type + '；' : '') + (form.action ? '處理方式＝' + form.action + '；' : '') + '節次＝' + $('period').value + '。';
-    const prompt = '你是協助國小教師整理學生行為事件紀錄的助手。老師用口語' + (photo ? '和一張照片（可能是手寫便條、聯絡簿或現場照片，請讀出其中與事件有關的文字）' : '') +
-      '快速記下一件事，請整理成 JSON。' + RULES + known +
-      '\n欄位：period（只能是 ' + PERIODS.map(function (p) { return p[0]; }).join('、') + ' 之一；老師的內容沒提到就填 null）；' +
-      'type（只能是 ' + TYPES.join('、') + ' 之一）；action（只能是 ' + ACTIONS.join('、') + ' 之一，沒提到填 null）；' +
-      'notifyParent（有提到通知或聯絡家長填 true，否則 false）；note（把事件改寫成正式紀錄文字：以「該生」開頭、1～3 句、包含經過與處理）。' +
-      '\n只輸出 JSON。\n老師的描述：「' + (stripNames(text) || '（請以照片內容為準）') + '」';
+    // Skill 3（事件分類）＋ Skill 2（照片辨識，有照片時才加入）
+    const prompt = await skillPrompt('classify', {
+      RULES: RULES, KNOWN: known, PHOTO: photo ? await skillPrompt('photo', {}) : '',
+      PERIODS: PERIODS.map(function (p) { return p[0]; }).join('、'), TYPES: TYPES.join('、'), ACTIONS: ACTIONS.join('、'),
+      TEXT: stripNames(text) || '（請以照片內容為準）'
+    });
     const r = await callGemini(prompt, true, photo);
     const filled = applyParsed(r);
     $('noteBadge').hidden = false;
@@ -537,7 +611,7 @@ $('polishBtn').addEventListener('click', async function () {
   if (!text) { toast('沒有文字可以潤飾'); return; }
   const btn = this; btn.disabled = true; btn.textContent = '潤飾中…';
   try {
-    const out = await callGemini('請把下面這段國小教師的學生行為事件描述，潤飾成正式、簡潔的紀錄文字（以「該生」開頭、1～3 句）。' + RULES + '只輸出潤飾後的文字。\n原文：「' + stripNames(text) + '」', false);
+    const out = await callGemini(await skillPrompt('polish', { RULES: RULES, TEXT: stripNames(text) }), false); // Skill 1
     $('note').value = out; $('noteBadge').hidden = false; toast('已潤飾，可再修改');
   } catch (e) {
     toast(e.message === 'NO_KEY' ? '請先到「⚙ AI 設定」貼上金鑰' : 'AI 暫時無法使用：' + e.message);
@@ -634,9 +708,7 @@ $('aiReportBtn').addEventListener('click', async function () {
   setStatus('reportStatus', '', 'AI 撰寫中…');
   try {
     const facts = lastReportRecords.map(function (r) { return r.time.slice(0, 10) + ' ' + r.period + ' ' + r.type + '：' + stripNames(r.note || '（無描述）') + '；處理：' + r.action + (r.notifyParent ? '，已通知家長' : ''); }).join('\n');
-    const out = await callGemini('你是協助國小導師撰寫學生輔導紀錄的助手。根據以下事件紀錄，撰寫「教師觀察與後續追蹤」段落，分成兩小段：' +
-      '（一）教師觀察：客觀歸納事件的模式（例如常發生的時段、類型、頻率變化），2～4 句；' +
-      '（二）後續輔導建議：2～3 點具體、可執行的做法，用「1. 2. 3.」列出。' + RULES + '不要使用標題符號或 Markdown，只輸出這兩小段文字。\n事件紀錄：\n' + facts, false);
+    const out = await callGemini(await skillPrompt('report', { RULES: RULES, FACTS: facts }), false); // Skill 4
     const marker = '（請老師補充：學生近況、可能原因、後續輔導計畫）';
     $('reportText').value = t.indexOf(marker) >= 0 ? t.replace(marker, out) : t + '\n\n' + out;
     setStatus('reportStatus', 'ok', '✨ AI 已完成「四、教師觀察與後續追蹤」，請確認內容是否符合實際狀況再使用。');
@@ -667,7 +739,42 @@ function renderStats() {
   bars('sPeriod', countBy(list, 'period'));
   bars('sSeat', countBy(list, 'seat').slice(0, 5), function (s) { return who(s); });
   bars('sAction', countBy(list, 'action'));
+  $('statsData').textContent = statsSummary() || '（還沒有紀錄）';
 }
+
+/* ----- Skill 5：AI 班級觀察摘要（只送統計數字與座號） ----- */
+function statsSummary() {
+  const list = loadRecords(); if (!list.length) return '';
+  const fmt = function (pairs) { return pairs.map(function (p) { return p[0] + ' ' + p[1] + ' 次'; }).join('、') || '無'; };
+  const days = list.map(function (r) { return r.time.slice(0, 10); }).sort();
+  const d7 = new Date(); d7.setDate(d7.getDate() - 6);
+  const d14 = new Date(); d14.setDate(d14.getDate() - 13);
+  const recent = list.filter(function (r) { return r.time.slice(0, 10) >= fmtDate(d7); });
+  const prev = list.filter(function (r) { const d = r.time.slice(0, 10); return d >= fmtDate(d14) && d < fmtDate(d7); });
+  return [
+    '紀錄總數：' + list.length + ' 筆（' + days[0] + ' 至 ' + days[days.length - 1] + '），全班 ' + SEAT_COUNT + ' 人',
+    '事件類型：' + fmt(countBy(list, 'type')),
+    '發生節次：' + fmt(countBy(list, 'period')),
+    '處理方式：' + fmt(countBy(list, 'action')),
+    '已通知家長：' + list.filter(function (r) { return r.notifyParent; }).length + ' 次',
+    '紀錄最多的學生：' + countBy(list, 'seat').slice(0, 5).map(function (p) { return p[0] + ' 號 ' + p[1] + ' 次'; }).join('、'),
+    '近 7 天：' + recent.length + ' 筆（' + fmt(countBy(recent, 'type')) + '）',
+    '前 7 天：' + prev.length + ' 筆（' + fmt(countBy(prev, 'type')) + '）'
+  ].join('\n');
+}
+$('aiStatsBtn').addEventListener('click', async function () {
+  const data = statsSummary();
+  if (!data) { toast('還沒有紀錄可以分析'); return; }
+  const btn = this; btn.disabled = true; btn.textContent = '✨ 分析中…';
+  setStatus('statsStatus', '', 'AI 分析中…');
+  try {
+    const out = await callGemini(await skillPrompt('insight', { RULES: RULES, STATS: data }), false);
+    $('statsInsight').textContent = out; $('statsInsight').hidden = false;
+    setStatus('statsStatus', 'ok', '✨ AI 已完成班級觀察摘要，請對照上方圖表確認內容。');
+  } catch (e) {
+    setStatus('statsStatus', e.message === 'NO_KEY' ? 'warn' : 'err', e.message === 'NO_KEY' ? '請先到「⚙ AI 設定」貼上 Gemini 金鑰。' : 'AI 暫時無法使用：' + e.message);
+  } finally { btn.disabled = false; btn.textContent = '✨ AI 班級觀察摘要'; }
+});
 
 /* ===== 上方摘要數字 ===== */
 function renderKpis() {
