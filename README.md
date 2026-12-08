@@ -10,11 +10,11 @@
 
 | Skill | 功能 | 負責組員 | 說明文件 |
 |---|---|---|---|
-| Skill 1：事件文字潤飾 | 把口語、語音或隨手打的字整理成正式、去識別化的紀錄文字 | （待填） | [SKILL.md](skills/01-event-polish/SKILL.md) |
-| Skill 2：照片／手寫便條辨識 | 拍下手寫便條或聯絡簿，讓 AI 讀出事件內容 | （待填） | [SKILL.md](skills/02-photo-reading/SKILL.md) |
-| Skill 3：事件分類與欄位擷取 | 自動判斷事件類型、節次、處理方式、是否通知家長，並自動勾選欄位 | （待填） | [SKILL.md](skills/03-event-classify/SKILL.md) |
-| Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | （待填） | [SKILL.md](skills/04-counseling-report/SKILL.md) |
-| Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | （待填） | [SKILL.md](skills/05-class-insight/SKILL.md) |
+| Skill 1：事件文字潤飾 | 把口語、語音或隨手打的字整理成正式、去識別化的紀錄文字 | （待填） | [SKILL.md](skills/event-polish/SKILL.md) |
+| Skill 2：照片／手寫便條辨識 | 拍下手寫便條或聯絡簿，讓 AI 讀出事件內容 | （待填） | [SKILL.md](skills/photo-reading/SKILL.md) |
+| Skill 3：事件分類與欄位擷取 | 自動判斷事件類型、節次、處理方式、是否通知家長，並自動勾選欄位 | （待填） | [SKILL.md](skills/event-classify/SKILL.md) |
+| Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | （待填） | [SKILL.md](skills/counseling-report/SKILL.md) |
+| Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | （待填） | [SKILL.md](skills/class-insight/SKILL.md) |
 
 組員：T11555106 柯旻儀、T11555102 王奕婷、T11555105 吳羿潔、T11555108 陳柏帆、T11555120 林姿宇
 
@@ -91,9 +91,17 @@
 | 資料儲存 | 目前存在瀏覽器（localStorage） | ⏳ 下一階段改為 Google 試算表 |
 | 後台 API | Google Apps Script（`apps-script/Code.gs`） | ⏳ 開發中 |
 
+### Skill 格式
+
+5 個 Skill 都依照 [Agent Skills 標準](https://agentskills.io/specification)（Anthropic 在 [anthropics/skills](https://github.com/anthropics/skills) 公開的格式）撰寫：
+
+- 每個 Skill 是一個資料夾，裡面有 `SKILL.md`；資料夾名稱和 `name` 欄位相同（例如 `event-polish`）
+- `SKILL.md` 開頭的 YAML 寫 `name`、`description`（做什麼、什麼時候用），負責組員寫在 `metadata.author`
+- 內文有「使用步驟」與「共用規則」，所以同一份 Skill **也能單獨上傳到 Claude 使用**（Claude → 設定 → Capabilities → Skills，把資料夾壓成 zip 上傳）
+
 ### Skill 如何整合進 Web App
 
-1. 每個 Skill 的提示詞寫在各自 `SKILL.md` 的 `` ```prompt `` 區塊中，`{{變數}}` 由程式填入（例如 `{{TEXT}}` 是老師的描述）
+1. 每個 Skill 在 Web App 使用的提示詞，寫在 `SKILL.md`「Web App 使用的提示詞」段落的 `` ```prompt `` 區塊中，`{{變數}}` 由程式填入（例如 `{{TEXT}}` 是老師的描述）
 2. 網頁開啟時讀取 5 個 SKILL.md；**修改 SKILL.md 就能調整 AI 行為，不用改程式**
 3. 直接雙擊打開 `index.html`（瀏覽器不允許讀取其他檔案）時，自動改用 `index.html` 內建的備用提示詞，功能不受影響
 4. Skill 可以組合：拍照時，Skill 2 的指示會加進 Skill 3 的提示詞，一次完成辨識與分類
@@ -152,11 +160,11 @@
 ```
 ├── index.html                    網頁本體（所有畫面與程式）
 ├── skills/                       5 個 AI Skill（每位組員一個）
-│   ├── 01-event-polish/SKILL.md        Skill 1：事件文字潤飾
-│   ├── 02-photo-reading/SKILL.md       Skill 2：照片／手寫便條辨識
-│   ├── 03-event-classify/SKILL.md      Skill 3：事件分類與欄位擷取
-│   ├── 04-counseling-report/SKILL.md   Skill 4：輔導紀錄撰寫
-│   └── 05-class-insight/SKILL.md       Skill 5：班級行為數據分析
+│   ├── event-polish/SKILL.md        Skill 1：事件文字潤飾
+│   ├── photo-reading/SKILL.md       Skill 2：照片／手寫便條辨識
+│   ├── event-classify/SKILL.md      Skill 3：事件分類與欄位擷取
+│   ├── counseling-report/SKILL.md   Skill 4：輔導紀錄撰寫
+│   └── class-insight/SKILL.md       Skill 5：班級行為數據分析
 ├── apps-script/Code.gs           後台程式（貼到 Google 試算表的 Apps Script）
 └── docs/
     ├── screenshots/              畫面截圖
