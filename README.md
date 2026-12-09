@@ -8,6 +8,8 @@
 
 每位組員負責開發一個 AI Skill，全部整合在同一個 Web App 中（網頁的「🧩 Skills」分頁可以看到全部 Skill）。
 
+👉 組員請先看 [組員操作說明](docs/組員操作說明.md)：如何認領 Skill、填名字、測試與修改。
+
 | Skill | 功能 | 負責組員 | 說明文件 |
 |---|---|---|---|
 | Skill 1：事件文字潤飾 | 把口語、語音或隨手打的字整理成正式、去識別化的紀錄文字 | （待填） | [SKILL.md](skills/event-polish/SKILL.md) |
