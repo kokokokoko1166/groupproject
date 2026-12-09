@@ -132,7 +132,7 @@ footer{font-size:12.5px;color:var(--muted);padding:10px 0 40px}
     <button role="tab" data-tab="report" aria-selected="false">產生正式紀錄</button>
     <button role="tab" data-tab="stats" aria-selected="false">統計</button>
     <button role="tab" data-tab="skills" aria-selected="false">🧩 Skills</button>
-    <button role="tab" data-tab="settings" aria-selected="false">⚙ AI 設定</button>
+    <button role="tab" data-tab="settings" aria-selected="false">⚙ 設定</button>
   </nav>
 
   <!-- ===== 分頁 1：快速記錄（負責人：＿＿＿） ===== -->
@@ -238,6 +238,23 @@ footer{font-size:12.5px;color:var(--muted);padding:10px 0 40px}
 
   <section data-tab="settings" hidden>
     <div class="card">
+      <h2>資料儲存（Google 試算表）</h2>
+      <p class="hint" style="margin-bottom:10px">沒有設定時，紀錄只存在這台裝置的瀏覽器。設定後，全組共用同一份 Google 試算表，學生名單與事件類型也改從試算表讀取。網址和通行碼請向管理後台的組員索取，<b>不要貼到 GitHub 或公開的地方</b>。</p>
+      <div class="set-row">
+        <label for="sheetUrl">後台網址</label>
+        <input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off">
+      </div>
+      <div class="set-row">
+        <label for="sheetCode">通行碼</label>
+        <input id="sheetCode" type="password" autocomplete="off">
+      </div>
+      <div class="row">
+        <button class="btn" id="saveSheetBtn" type="button">連線並儲存</button>
+        <button class="btn ghost" id="clearSheetBtn" type="button">改回瀏覽器儲存</button>
+      </div>
+      <p class="status" id="sheetStatus" hidden></p>
+    </div>
+    <div class="card">
       <h2>AI 設定</h2>
       <div class="set-row">
         <label for="apiKey">Gemini API 金鑰</label>
@@ -265,7 +282,7 @@ footer{font-size:12.5px;color:var(--muted);padding:10px 0 40px}
   </section>
 
   <footer>
-    展示版：學生姓名皆為虛構，紀錄只存在這台裝置的瀏覽器裡。使用 AI 時只會送出座號與描述，不會送出學生姓名；照片只用來辨識文字，不會被儲存。
+    <span id="storageNote">展示版：學生姓名皆為虛構，紀錄只存在這台裝置的瀏覽器裡。</span>使用 AI 時只會送出座號與描述，不會送出學生姓名；照片只用來辨識文字，不會被儲存。
     <button class="del" id="resetBtn" type="button">重設為示範資料</button>
   </footer>
 </main>
@@ -275,9 +292,9 @@ footer{font-size:12.5px;color:var(--muted);padding:10px 0 40px}
 <script src="skills/event-classify/scripts/rule-parse.js"></script>
 <script>
 /* ===== 設定（之後改由 Google 試算表讀取） ===== */
-const CLASS_NAME = '501';
-const SEAT_COUNT = 25;
-const TYPES = ['上課講話', '離開座位', '同學衝突', '未交作業', '不禮貌', '遲到', '其他'];
+let CLASS_NAME = '501'; // 設定試算表後，班級、人數、事件類型、名單改由試算表讀取
+let SEAT_COUNT = 25;
+let TYPES = ['上課講話', '離開座位', '同學衝突', '未交作業', '不禮貌', '遲到', '其他'];
 const ACTIONS = ['口頭提醒', '個別談話', '調整座位', '聯絡家長', '轉介輔導室', '其他'];
 const PERIODS = [
   ['早自習', '07:40', '08:30'], ['第一節', '08:40', '09:20'], ['第二節', '09:30', '10:10'],
@@ -287,7 +304,7 @@ const PERIODS = [
 ];
 const STORE_KEY = 'behavior-records-v1';
 // 示範用虛構綽號（之後改由 Google 試算表「學生名單」讀取）
-const ROSTER = ['小明', '阿哲', '小美', '阿凱', '小芸', '豆豆', '阿翔', '小安', '阿寶', '小晴', '阿傑', '小魚', '阿宏',
+let ROSTER = ['小明', '阿哲', '小美', '阿凱', '小芸', '豆豆', '阿翔', '小安', '阿寶', '小晴', '阿傑', '小魚', '阿宏',
   '米米', '小杰', '阿琪', '小宇', '樂樂', '阿誠', '小薇', '阿峰', '小恩', '阿德', '小橘', '阿翰'];
 function nameOf(seat) { return ROSTER[seat - 1] || ''; }
 function who(seat) { return seat + ' 號 ' + nameOf(seat); }
@@ -325,7 +342,9 @@ function demoRecords() {
   });
 }
 let memoryRecords = null; // 瀏覽器不允許儲存時的備用
+let sheetMode = false, sheetRecords = []; // 已連上 Google 試算表時使用
 function loadRecords() {
+  if (sheetMode) return sheetRecords;
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) return JSON.parse(raw);
@@ -337,13 +356,66 @@ function saveRecords(list) {
   memoryRecords = list;
   try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch (e) {}
 }
-function addRecord(r) { const list = loadRecords(); list.push(r); saveRecords(list); }
-function deleteRecord(id) { saveRecords(loadRecords().filter(function (r) { return r.id !== id; })); }
+function addRecord(r) {
+  if (!sheetMode) { const list = loadRecords(); list.push(r); saveRecords(list); return; }
+  sheetRecords.push(r); // 先顯示在畫面上，背景寫入試算表
+  sheetPost({ action: 'add', record: r }).catch(function (e) {
+    sheetRecords = sheetRecords.filter(function (x) { return x !== r; }); renderAll();
+    toast('⚠️ 沒有存進試算表（' + e.message + '），請重新記錄', 6000);
+  });
+}
+function deleteRecord(id) {
+  if (!sheetMode) { saveRecords(loadRecords().filter(function (r) { return r.id !== id; })); return; }
+  const r = sheetRecords.find(function (x) { return x.id === id; });
+  sheetRecords = sheetRecords.filter(function (x) { return x !== r; });
+  sheetPost({ action: 'delete', id: id }).catch(function (e) {
+    if (r) { sheetRecords.push(r); renderAll(); }
+    toast('⚠️ 試算表刪除失敗（' + e.message + '）', 6000);
+  });
+}
+
+/* ----- Google 試算表後台（Apps Script，程式在 apps-script/Code.gs） -----
+   網址和通行碼只存在這台裝置的瀏覽器，不寫在程式裡（這個檔案在公開的 GitHub 上） */
+const SHEET_URL_STORE = 'sheet-url', SHEET_CODE_STORE = 'sheet-code';
+function sheetConf() {
+  try {
+    const url = localStorage.getItem(SHEET_URL_STORE), code = localStorage.getItem(SHEET_CODE_STORE);
+    return url && code ? { url: url, code: code } : null;
+  } catch (e) { return null; }
+}
+async function sheetFetch(conf, url, opts) {
+  let res;
+  try { res = await fetch(url, opts); } catch (e) { throw new Error('連不上後台，請確認網址與網路'); }
+  if (!res.ok) throw new Error('連線失敗（' + res.status + '）');
+  let data; try { data = await res.json(); } catch (e) { throw new Error('後台回應格式錯誤，請確認部署設定的「誰可以存取」是「所有人」'); }
+  if (data && data.error) throw new Error(data.error);
+  return data;
+}
+function sheetGet(conf, action) { return sheetFetch(conf, conf.url + '?action=' + action + '&code=' + encodeURIComponent(conf.code)); }
+function sheetPost(body) {
+  const conf = sheetConf(); if (!conf) return Promise.reject(new Error('尚未設定後台'));
+  body.code = conf.code;
+  // 用 text/plain 送出，Apps Script 才能直接接收（不會被瀏覽器擋下）
+  return sheetFetch(conf, conf.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+}
+async function loadFromSheet(conf) {
+  const all = await Promise.all([sheetGet(conf, 'students'), sheetGet(conf, 'types'), sheetGet(conf, 'records')]);
+  const students = all[0], types = all[1];
+  if (!students.length) throw new Error('「學生名單」工作表是空的');
+  if (!types.length) throw new Error('「事件類型」工作表是空的');
+  CLASS_NAME = students[0].class;
+  SEAT_COUNT = Math.max.apply(null, students.map(function (x) { return x.seat; }));
+  ROSTER = []; students.forEach(function (x) { ROSTER[x.seat - 1] = x.name; });
+  TYPES = types;
+  sheetRecords = all[2]; sheetMode = true;
+  $('storageNote').textContent = '已連線 Google 試算表：紀錄存在全組共用的試算表（' + sheetRecords.length + ' 筆）。';
+  setupRecordForm(); setupFilters(); setupReport(); renderAll();
+}
 
 /* ===== 小工具 ===== */
 const $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2200); }
+function toast(msg, ms) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, ms || 2200); }
 function countBy(list, key) { const m = {}; list.forEach(function (r) { m[r[key]] = (m[r[key]] || 0) + 1; }); return Object.entries(m).sort(function (a, b) { return b[1] - a[1]; }); }
 function sortedRecords() { return loadRecords().slice().sort(function (a, b) { return b.time.localeCompare(a.time); }); }
 function currentPeriod() {
@@ -592,7 +664,7 @@ $('aiParseBtn').addEventListener('click', async function () {
     const filled = applyParsed(r);
     $('noteBadge').hidden = true;
     const extra = photo ? '照片需要 AI 才能辨識。' : '';
-    if (e.message === 'NO_KEY') setStatus('quickStatus', 'warn', '尚未設定 AI 金鑰，已用簡易規則' + (filled.length ? '選了：' + filled.join('・') : '判斷欄位') + '，文字沒有潤飾。' + extra + '到「⚙ AI 設定」貼上金鑰即可使用 AI。');
+    if (e.message === 'NO_KEY') setStatus('quickStatus', 'warn', '尚未設定 AI 金鑰，已用簡易規則' + (filled.length ? '選了：' + filled.join('・') : '判斷欄位') + '，文字沒有潤飾。' + extra + '到「⚙ 設定」貼上金鑰即可使用 AI。');
     else setStatus('quickStatus', 'err', 'AI 暫時無法使用（' + e.message + '），已改用簡易規則判斷欄位。' + extra);
   } finally { btn.disabled = false; btn.textContent = '✨ AI 整理成正式紀錄'; }
 });
@@ -605,7 +677,7 @@ $('polishBtn').addEventListener('click', async function () {
     const out = await callGemini(await skillPrompt('polish', { RULES: RULES, TEXT: stripNames(text) }), false); // Skill 1
     $('note').value = out; $('noteBadge').hidden = false; toast('已潤飾，可再修改');
   } catch (e) {
-    toast(e.message === 'NO_KEY' ? '請先到「⚙ AI 設定」貼上金鑰' : 'AI 暫時無法使用：' + e.message);
+    toast(e.message === 'NO_KEY' ? '請先到「⚙ 設定」貼上金鑰' : 'AI 暫時無法使用：' + e.message);
   } finally { btn.disabled = false; btn.textContent = '✨ 再潤飾一次'; }
 });
 
@@ -665,7 +737,7 @@ async function draftParentMsg(btn) {
     parentMsgs[r.id] = await callGemini(await skillPrompt('parentMsg', { RULES: RULES, EVENT: event }), false);
     renderList(); toast('已擬好家長訊息，請確認後再自行傳送');
   } catch (e) {
-    toast(e.message === 'NO_KEY' ? '請先到「⚙ AI 設定」貼上金鑰' : 'AI 暫時無法使用：' + e.message);
+    toast(e.message === 'NO_KEY' ? '請先到「⚙ 設定」貼上金鑰' : 'AI 暫時無法使用：' + e.message);
     btn.disabled = false; btn.textContent = '✉ 擬家長訊息';
   }
 }
@@ -721,7 +793,7 @@ $('aiReportBtn').addEventListener('click', async function () {
     $('reportText').value = t.indexOf(marker) >= 0 ? t.replace(marker, out) : t + '\n\n' + out;
     setStatus('reportStatus', 'ok', '✨ AI 已完成「四、教師觀察與後續追蹤」，請確認內容是否符合實際狀況再使用。');
   } catch (e) {
-    setStatus('reportStatus', e.message === 'NO_KEY' ? 'warn' : 'err', e.message === 'NO_KEY' ? '請先到「⚙ AI 設定」貼上 Gemini 金鑰。' : 'AI 暫時無法使用：' + e.message);
+    setStatus('reportStatus', e.message === 'NO_KEY' ? 'warn' : 'err', e.message === 'NO_KEY' ? '請先到「⚙ 設定」貼上 Gemini 金鑰。' : 'AI 暫時無法使用：' + e.message);
   } finally { btn.disabled = false; btn.textContent = '✨ AI 撰寫教師觀察與建議'; }
 });
 $('copyBtn').addEventListener('click', function () {
@@ -780,7 +852,7 @@ $('aiStatsBtn').addEventListener('click', async function () {
     $('statsInsight').textContent = out; $('statsInsight').hidden = false;
     setStatus('statsStatus', 'ok', '✨ AI 已完成班級觀察摘要，請對照上方圖表確認內容。');
   } catch (e) {
-    setStatus('statsStatus', e.message === 'NO_KEY' ? 'warn' : 'err', e.message === 'NO_KEY' ? '請先到「⚙ AI 設定」貼上 Gemini 金鑰。' : 'AI 暫時無法使用：' + e.message);
+    setStatus('statsStatus', e.message === 'NO_KEY' ? 'warn' : 'err', e.message === 'NO_KEY' ? '請先到「⚙ 設定」貼上 Gemini 金鑰。' : 'AI 暫時無法使用：' + e.message);
   } finally { btn.disabled = false; btn.textContent = '✨ AI 班級觀察摘要'; }
 });
 
@@ -797,9 +869,41 @@ function renderKpis() {
 }
 
 function renderAll() { renderKpis(); renderList(); renderStats(); }
-$('resetBtn').addEventListener('click', function () { saveRecords(demoRecords()); setupReport(); renderAll(); toast('已重設為示範資料'); });
+$('resetBtn').addEventListener('click', function () {
+  if (sheetMode) { toast('已連線試算表，請直接在 Google 試算表管理資料', 4000); return; }
+  saveRecords(demoRecords()); setupReport(); renderAll(); toast('已重設為示範資料');
+});
+
+/* ----- 資料儲存設定 ----- */
+(function setupSheetSettings() {
+  const conf = sheetConf();
+  if (conf) { $('sheetUrl').value = conf.url; $('sheetCode').value = conf.code; }
+  $('saveSheetBtn').addEventListener('click', async function () {
+    const c = { url: $('sheetUrl').value.trim(), code: $('sheetCode').value.trim() };
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(c.url)) { setStatus('sheetStatus', 'warn', '網址應該以 https://script.google.com/ 開頭，結尾是 /exec。'); return; }
+    if (!c.code) { setStatus('sheetStatus', 'warn', '請輸入通行碼。'); return; }
+    const btn = this; btn.disabled = true; setStatus('sheetStatus', '', '連線中…');
+    try {
+      await loadFromSheet(c);
+      try { localStorage.setItem(SHEET_URL_STORE, c.url); localStorage.setItem(SHEET_CODE_STORE, c.code); } catch (e) {}
+      setStatus('sheetStatus', 'ok', '✅ 已連線：' + SEAT_COUNT + ' 位學生、' + TYPES.length + ' 種事件類型、' + sheetRecords.length + ' 筆紀錄。');
+    } catch (e) { setStatus('sheetStatus', 'err', '❌ ' + e.message); }
+    finally { btn.disabled = false; }
+  });
+  $('clearSheetBtn').addEventListener('click', function () {
+    try { localStorage.removeItem(SHEET_URL_STORE); localStorage.removeItem(SHEET_CODE_STORE); } catch (e) {}
+    location.reload();
+  });
+})();
 
 setupRecordForm(); setupFilters(); setupReport(); renderAll();
+if (sheetConf()) {
+  $('storageNote').textContent = '正在讀取 Google 試算表…';
+  loadFromSheet(sheetConf()).catch(function (e) {
+    $('storageNote').textContent = '⚠️ 試算表連線失敗（' + e.message + '），目前顯示的是這台裝置瀏覽器裡的資料。';
+    toast('⚠️ 試算表連線失敗，請到「⚙ 設定」檢查', 6000);
+  });
+}
 </script>
 </body>
 </html>

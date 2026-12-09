@@ -55,7 +55,7 @@
 | 問卷資料 | 13 位國小老師的工作困擾與需求排序 | <!-- TODO：放到 docs/ --> 待上傳 |
 | 學生名單 | 班級、座號、姓名（展示版為**虛構綽號**） | `index.html` 的 `ROSTER`；試算表「學生名單」 |
 | 事件類型 | 上課講話、離開座位、同學衝突、未交作業、不禮貌、遲到、其他 | `index.html` 的 `TYPES`；試算表「事件類型」 |
-| 事件紀錄 | 編號、時間、班級、座號、節次、事件類型、描述、原始輸入、處理方式、是否通知家長 | 目前存在瀏覽器 localStorage；試算表「事件紀錄」 |
+| 事件紀錄 | 編號、時間、班級、座號、節次、事件類型、描述、原始輸入、處理方式、是否通知家長 | 連線後台時存在 Google 試算表「事件紀錄」；未連線時存在瀏覽器 localStorage |
 | 示範資料 | 近兩週 17 筆虛構事件，可按頁尾「重設為示範資料」還原 | `index.html` 的 `demoRecords()` |
 
 資料流程：
@@ -64,7 +64,7 @@
 拍照／語音／打字 ──► Skill 2、3 判斷欄位 ──► Skill 1 潤飾文字 ──► 老師確認送出
                                                               │
                                                               ▼
-                                              事件紀錄（localStorage → Google 試算表）
+                                              事件紀錄（Google 試算表；未連線時存在瀏覽器）
                                                               │
                           ┌───────────────────────────────────┼───────────────────┐
                           ▼                                   ▼                   ▼
@@ -91,8 +91,8 @@
 | AI Skills | 5 個 `skills/*/SKILL.md`，網頁開啟時讀取其中的提示詞 | ✅ 完成，待實際金鑰測試 |
 | AI 模型 | Google Gemini API（自動選用可用的 Flash 模型，支援圖片輸入與 JSON 輸出） | ✅ 完成 |
 | 語音輸入 | 瀏覽器內建 Web Speech API | ✅ 完成 |
-| 資料儲存 | 目前存在瀏覽器（localStorage） | ⏳ 下一階段改為 Google 試算表 |
-| 後台 API | Google Apps Script（`apps-script/Code.gs`） | ⏳ 開發中 |
+| 資料儲存 | Google 試算表（全組共用）；未連線時存在瀏覽器（localStorage） | ✅ 完成，待實際部署 |
+| 後台 API | Google Apps Script（`apps-script/Code.gs`）：讀取學生名單、事件類型、紀錄；新增、刪除紀錄；通行碼保護 | ✅ 完成，待實際部署 |
 
 ### Skill 格式
 
@@ -142,10 +142,11 @@
 
 ![Skills 一覽](docs/screenshots/05-Skills一覽.png)
 
-### 6. AI 設定
-貼上 Gemini API 金鑰（只存在自己的瀏覽器）。沒有金鑰時，快速記錄會改用關鍵字規則判斷欄位。
+### 6. 設定（資料儲存與 AI）
+- **資料儲存**：輸入後台網址與通行碼，連線全組共用的 Google 試算表（設定方式見 [後台設定說明](docs/後台設定說明.md)）
+- **AI 設定**：貼上 Gemini API 金鑰（只存在自己的瀏覽器）。沒有金鑰時，快速記錄會改用關鍵字規則判斷欄位
 
-![AI 設定](docs/screenshots/06-AI設定.png)
+![設定](docs/screenshots/06-設定.png)
 
 <!-- TODO（AI 測試）：用真實金鑰實測後，補上 AI 整理結果、照片辨識、教師觀察、班級觀察摘要的截圖 -->
 
@@ -156,6 +157,8 @@
 - Skill 5 只送出統計數字與座號，不含姓名與事件原文
 - AI 整理的文字一律由老師確認後才送出
 - API 金鑰只存在使用者自己的瀏覽器，**不可放進 GitHub**
+- 後台網址與通行碼不寫在程式裡，只存在使用者自己的瀏覽器；通行碼設定在 Apps Script 的指令碼屬性，**不可放進 GitHub**
+- Google 試算表只分享給組員，不公開
 - Gemini 免費方案的內容可能被 Google 用於改進產品，因此只能使用假資料；正式使用需改用付費方案或學校核可的服務
 
 ## 檔案說明
@@ -169,10 +172,11 @@
 │   ├── counseling-report/SKILL.md   Skill 4：輔導紀錄撰寫
 │   ├── class-insight/SKILL.md       Skill 5：班級行為數據分析
 │   └── parent-message/SKILL.md      備選：家長聯繫訊息撰寫
-├── apps-script/Code.gs           後台程式（貼到 Google 試算表的 Apps Script）
+├── apps-script/Code.gs           後台程式（貼到 Google 試算表的 Apps Script，設定方式見 docs/後台設定說明.md）
 └── docs/
     ├── screenshots/              畫面截圖
     ├── 任務清單.md                複製到 GitHub Issues 用
+    ├── 後台設定說明.md            建立試算表、部署後台的步驟
     └── 試算表範本.xlsx            後台試算表：學生名單、事件類型、事件紀錄
 ```
 
@@ -188,5 +192,6 @@
 - [ ] 用真實金鑰測試 5 個 Skill，把結果填進各 SKILL.md 的測試表格
 - [ ] 確認 GitHub Pages 網址可以開啟
 - [ ] 上傳問卷資料與統計圖、補上理論參考文獻
-- [ ] 建立 Google 試算表與 Apps Script 後台（選做）
+- [x] 完成 Apps Script 後台程式與前端串接（`Code.gs`、`index.html`）
+- [ ] 依 [後台設定說明](docs/後台設定說明.md) 建立 Google 試算表並部署（柯旻儀）
 - [ ] 手機實測與修正
