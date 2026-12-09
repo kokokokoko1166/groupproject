@@ -553,12 +553,20 @@ async function callGemini(prompt, wantJson, image) {
   if (image) parts.push({ inline_data: { mime_type: image.mime, data: image.b64 } });
   const body = { contents: [{ parts: parts }], generationConfig: { temperature: 0.3 } };
   if (wantJson) body.generationConfig.responseMimeType = 'application/json';
-  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
-  });
+  // Google 伺服器忙碌（500、502、503、504）時，自動等一下再試，最多試 3 次
+  let res;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
+    });
+    if (res.ok || [500, 502, 503, 504].indexOf(res.status) < 0 || attempt === 2) break;
+    await new Promise(function (ok) { setTimeout(ok, 1500 * (attempt + 1)); });
+  }
   if (!res.ok) {
     if (res.status === 404) { try { localStorage.removeItem(MODEL_STORE); } catch (e) {} }
-    throw new Error(res.status === 429 ? '使用次數達上限，請稍後再試' : 'AI 回應失敗（' + res.status + '）');
+    if (res.status === 429) throw new Error('使用次數達上限，請稍後再試');
+    if (res.status >= 500) throw new Error('Google AI 伺服器忙碌中（' + res.status + '），已自動重試 3 次，請過一下再按一次');
+    throw new Error('AI 回應失敗（' + res.status + '）');
   }
   const data = await res.json();
   const out = (((data.candidates || [])[0] || {}).content || {}).parts || [];
@@ -676,6 +684,7 @@ $('polishBtn').addEventListener('click', async function () {
   try {
     const out = await callGemini(await skillPrompt('polish', { RULES: RULES, TEXT: stripNames(text) }), false); // Skill 1
     $('note').value = out; $('noteBadge').hidden = false; toast('已潤飾，可再修改');
+    setStatus('quickStatus', 'ok', '✨ 已重新潤飾，確認下面的文字再送出。'); // 蓋掉之前的錯誤訊息
   } catch (e) {
     toast(e.message === 'NO_KEY' ? '請先到「⚙ 設定」貼上金鑰' : 'AI 暫時無法使用：' + e.message);
   } finally { btn.disabled = false; btn.textContent = '✨ 再潤飾一次'; }
