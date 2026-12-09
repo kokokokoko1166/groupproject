@@ -2,13 +2,13 @@
 name: photo-reading
 description: 讀取老師拍下的手寫便條、聯絡簿或現場照片，擷取與學生行為事件有關的時間、經過與處理方式，並排除照片中的姓名與可辨識特徵。當老師上傳學生事件相關的照片或手寫紀錄，需要轉成文字紀錄時使用，通常接著交給 event-classify。
 metadata:
-  author: "（待填）"
+  author: "陳柏帆"
   version: "1.0"
 ---
 
 # Skill 2：照片／手寫便條辨識
 
-> 負責組員：見上方 `metadata.author`（請填上自己的名字）
+> 負責組員：陳柏帆
 
 ## 功能說明
 

@@ -12,8 +12,8 @@
 
 | Skill | 功能 | 負責組員 | 說明文件 |
 |---|---|---|---|
-| Skill 1：事件文字潤飾 | 把口語、語音或隨手打的字整理成正式、去識別化的紀錄文字 | （待填） | [SKILL.md](skills/event-polish/SKILL.md) |
-| Skill 2：照片／手寫便條辨識 | 拍下手寫便條或聯絡簿，讓 AI 讀出事件內容 | （待填） | [SKILL.md](skills/photo-reading/SKILL.md) |
+| Skill 1：事件文字潤飾 | 把口語、語音或隨手打的字整理成正式、去識別化的紀錄文字 | 吳羿潔 | [SKILL.md](skills/event-polish/SKILL.md) |
+| Skill 2：照片／手寫便條辨識 | 拍下手寫便條或聯絡簿，讓 AI 讀出事件內容 | 陳柏帆 | [SKILL.md](skills/photo-reading/SKILL.md) |
 | Skill 3：事件分類與欄位擷取 | 自動判斷事件類型、節次、處理方式、是否通知家長，並自動勾選欄位 | 柯旻儀 | [SKILL.md](skills/event-classify/SKILL.md) |
 | Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | （待填） | [SKILL.md](skills/counseling-report/SKILL.md) |
 | Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | （待填） | [SKILL.md](skills/class-insight/SKILL.md) |

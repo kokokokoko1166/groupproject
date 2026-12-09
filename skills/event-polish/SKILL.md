@@ -8,7 +8,7 @@ metadata:
 
 # Skill 1：事件文字潤飾
 
-> 負責組員：見上方 `metadata.author`（請填上自己的名字）
+> 負責組員：吳羿潔
 
 ## 功能說明
 
