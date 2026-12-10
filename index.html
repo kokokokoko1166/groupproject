@@ -609,7 +609,7 @@ const SKILLS = {
   photo: { dir: 'photo-reading', title: 'Skill 2：照片／手寫便條辨識', where: '快速記錄 → 📷 拍照／上傳',
     prompt: '老師另外附了一張照片（可能是手寫便條、聯絡簿或現場照片）。請讀出照片中與事件有關的文字（時間、節次、經過、處理方式），和老師的描述合併判斷；兩者不一致時以老師的描述為準。照片中若出現姓名、臉部或其他可辨識個人的特徵，一律不要寫進結果。' },
   classify: { dir: 'event-classify', title: 'Skill 3：事件分類與欄位擷取', where: '快速記錄 → ✨ AI 整理成正式紀錄',
-    prompt: '你是協助國小教師整理學生行為事件紀錄的助手。老師用口語快速記下一件事，請整理成 JSON。{{RULES}}{{KNOWN}}{{PHOTO}}\n欄位：period（只能是 {{PERIODS}} 之一；老師的內容沒提到就填 null）；type（只能是 {{TYPES}} 之一）；action（只能是 {{ACTIONS}} 之一，沒提到填 null）；notifyParent（有提到通知或聯絡家長填 true，否則 false）；note（把事件改寫成正式紀錄文字：以「該生」開頭、1～3 句、包含經過與處理）。\n只輸出 JSON。\n老師的描述：「{{TEXT}}」' },
+    prompt: '你是協助國小教師整理學生行為事件紀錄的助手。老師用口語快速記下一件事，請整理成 JSON。{{RULES}}{{KNOWN}}{{PHOTO}}\n欄位：period（只能是 {{PERIODS}} 之一；老師說的是時段而不是節次時，填最接近的一個，例如早上到校、晚進教室填早自習，中午填午休；完全沒提到才填 null）；type（只能是 {{TYPES}} 之一）；action（只能是 {{ACTIONS}} 之一，沒提到填 null）；notifyParent（有提到通知或聯絡家長填 true，否則 false）；note（把事件改寫成正式紀錄文字：以「該生」開頭、1～3 句、包含經過與處理；只寫原文有的事，不要自己補細節，也不要加上「不禮貌行為」這類評價；原文有「又、再次、一直」等表示重複或持續的字，要保留這個意思）。\n只輸出 JSON。\n老師的描述：「{{TEXT}}」' },
   report: { dir: 'counseling-report', title: 'Skill 4：輔導紀錄撰寫', where: '產生正式紀錄 → ✨ AI 撰寫教師觀察與建議',
     prompt: '你是協助國小導師撰寫學生輔導紀錄的助手。根據以下事件紀錄，撰寫「教師觀察與後續追蹤」段落，分成兩小段：（一）教師觀察：客觀歸納事件的模式（例如常發生的時段、類型、頻率變化），2～4 句；（二）後續輔導建議：2～3 點具體、可執行的做法，用「1. 2. 3.」列出。{{RULES}}不要使用標題符號或 Markdown，只輸出這兩小段文字。\n事件紀錄：\n{{FACTS}}' },
   insight: { dir: 'class-insight', title: 'Skill 5：班級行為數據分析', where: '統計 → ✨ AI 班級觀察摘要',
