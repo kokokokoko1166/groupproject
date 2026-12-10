@@ -450,6 +450,9 @@ function pickGroup(containerId, values, key, labelFn) {
     updateSaveBtn();
   };
 }
+let periodTouched = false; // 老師是否自己改過節次
+$('period').addEventListener('change', function () { periodTouched = true; });
+
 function setupRecordForm(keepPeriod) {
   const seats = []; for (let i = 1; i <= SEAT_COUNT; i++) seats.push(i);
   pickGroup('seats', seats, 'seat', function (v) { return '<span class="no">' + v + ' 號</span><span class="nm">' + esc(nameOf(v)) + '</span>'; });
@@ -457,7 +460,8 @@ function setupRecordForm(keepPeriod) {
   pickGroup('actions', ACTIONS, 'action');
   if (!keepPeriod) {
     $('period').innerHTML = PERIODS.map(function (p) { return '<option>' + p[0] + '</option>'; }).join('');
-    $('period').value = currentPeriod();
+    $('period').value = currentPeriod(); // 依現在時間自動帶入，老師沒改過就讓 AI 判斷
+    periodTouched = false;
   }
 }
 function updateSaveBtn() {
@@ -635,13 +639,20 @@ function renderSkills() {
 
 // ruleParse（沒有 AI 時的關鍵字規則判斷）屬於 Skill 3，寫在 skills/event-classify/scripts/rule-parse.js
 
+function normalizePeriod(v, text) {
+  // AI 回傳的節次必須和選單一模一樣；寫法不同（例如「第5節」）時用 Skill 3 的規則轉換，AI 漏填時從老師原文找
+  const names = PERIODS.map(function (p) { return p[0]; });
+  if (v && names.indexOf(v) >= 0) return v;
+  return (v && ruleParse(String(v)).period) || ruleParse(text).period;
+}
 function applyParsed(r) {
   // 老師已經選的欄位不會被覆蓋，只補空的
   const filled = [];
   if (!form.type && r.type && TYPES.indexOf(r.type) >= 0) { form.type = r.type; filled.push(r.type); }
   if (!form.action && r.action && ACTIONS.indexOf(r.action) >= 0) { form.action = r.action; filled.push(r.action); }
   setupRecordForm(true);
-  if (r.period && r.period !== $('period').value && PERIODS.some(function (p) { return p[0] === r.period; })) { $('period').value = r.period; filled.push(r.period); }
+  const period = periodTouched ? null : normalizePeriod(r.period, r.text || '');
+  if (period && period !== $('period').value) { $('period').value = period; filled.push(period); }
   if (r.notifyParent) $('notify').checked = true;
   $('resultBox').hidden = false;
   if (r.note) $('note').value = r.note;
@@ -656,7 +667,12 @@ $('aiParseBtn').addEventListener('click', async function () {
   if (!text && !photo) { setStatus('quickStatus', 'warn', '先拍照、說話或打幾個字喔。'); return; }
   const btn = this; btn.disabled = true; btn.textContent = '✨ 整理中…';
   try {
-    const known = '老師已選：' + (form.type ? '事件類型＝' + form.type + '；' : '') + (form.action ? '處理方式＝' + form.action + '；' : '') + '節次＝' + $('period').value + '。';
+    // 只告訴 AI「老師自己選的」欄位；節次若是網頁依時間自動帶入的，不算老師選的
+    const chosen = [];
+    if (form.type) chosen.push('事件類型＝' + form.type);
+    if (form.action) chosen.push('處理方式＝' + form.action);
+    if (periodTouched) chosen.push('節次＝' + $('period').value);
+    const known = chosen.length ? '老師已選：' + chosen.join('；') + '。' : '';
     // Skill 3（事件分類）＋ Skill 2（照片辨識，有照片時才加入）
     const prompt = await skillPrompt('classify', {
       RULES: RULES, KNOWN: known, PHOTO: photo ? await skillPrompt('photo', {}) : '',
@@ -664,6 +680,8 @@ $('aiParseBtn').addEventListener('click', async function () {
       TEXT: stripNames(text) || '（請以照片內容為準）'
     });
     const r = await callGemini(prompt, true, photo);
+    console.info('Skill 3 AI 回傳：', r); // 除錯用：按 F12 → Console 可以看到 AI 實際回傳的內容
+    r.text = text;
     const filled = applyParsed(r);
     $('noteBadge').hidden = false;
     setStatus('quickStatus', 'ok', '✨ AI 已整理完成' + (filled.length ? '，並幫你選了：' + filled.join('・') : '') + '。確認下面的文字再送出。');
