@@ -116,6 +116,8 @@
 ### 1. 快速記錄（Skill 1、2、3）
 選學生 → 選事件類型（可交給 AI 判斷）→ 用拍照、語音或打字描述 → AI 整理成正式文字 → 老師確認後送出。
 
+<img width="1160" height="607" alt="messageImage_1796816927877" src="https://github.com/user-attachments/assets/ec01b8e8-7835-4800-b0bf-ed0c357472e3" />
+
 ![快速記錄](docs/screenshots/01-快速記錄.png)
 
 手機畫面（實際使用情境）：
