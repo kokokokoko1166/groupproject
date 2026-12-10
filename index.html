@@ -638,6 +638,15 @@ function renderSkills() {
 }
 
 // ruleParse（沒有 AI 時的關鍵字規則判斷）屬於 Skill 3，寫在 skills/event-classify/scripts/rule-parse.js
+// 如果只開了 index.html、旁邊沒有 skills 資料夾，就載入不到；這時用「什麼都不判斷」的版本，網頁才不會當掉
+const SKILLS_FOLDER_MISSING = typeof ruleParse !== 'function';
+if (SKILLS_FOLDER_MISSING) {
+  window.ruleParse = function () { return { period: null, type: null, action: null, notifyParent: false }; };
+  console.warn('找不到 skills/event-classify/scripts/rule-parse.js：請確認 index.html 旁邊有 skills 資料夾');
+  window.addEventListener('load', function () {
+    toast('⚠️ 找不到 skills 資料夾：請下載整個 ZIP、解壓縮後，再開資料夾裡的 index.html', 8000);
+  });
+}
 
 function normalizePeriod(v, text) {
   // AI 回傳的節次必須和選單一模一樣；寫法不同（例如「第5節」）時用 Skill 3 的規則轉換，AI 漏填時從老師原文找
