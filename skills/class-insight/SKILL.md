@@ -2,7 +2,7 @@
 name: class-insight
 description: 讀取全班學生行為事件的統計數據，依正向行為支持（PBIS）三級預防寫出數據觀察與班級經營建議。當老師想從班級行為紀錄或統計圖表中找出需要調整的時段、事件類型或需關注的學生時使用。
 metadata:
-  author: "林姿宇"
+  author: "林姿宇 T11555120"
   version: "1.0"
 ---
 
