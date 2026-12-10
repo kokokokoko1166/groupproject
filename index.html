@@ -662,7 +662,10 @@ function applyParsed(r) {
 }
 
 $('aiParseBtn').addEventListener('click', async function () {
-  if (!form.seat) { setStatus('quickStatus', 'warn', '請先在最上面選擇學生。'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (!form.seat) { // 畫面會跳回最上面，所以提示要顯示在看得到的地方
+    setStatus('quickStatus', 'warn', '請先在最上面選擇學生。'); toast('👆 請先選擇學生，再按 AI', 3500); flash(['seats']);
+    window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+  }
   const text = cleanSpoken($('quick').value);
   if (!text && !photo) { setStatus('quickStatus', 'warn', '先拍照、說話或打幾個字喔。'); return; }
   const btn = this; btn.disabled = true; btn.textContent = '✨ 整理中…';
