@@ -570,7 +570,12 @@ async function callGemini(prompt, wantJson, image) {
     if (res.status === 404) { try { localStorage.removeItem(MODEL_STORE); } catch (e) {} }
     if (res.status === 429) throw new Error('使用次數達上限，請稍後再試');
     if (res.status >= 500) throw new Error('Google AI 伺服器忙碌中（' + res.status + '），已自動重試 3 次，請過一下再按一次');
-    throw new Error('AI 回應失敗（' + res.status + '）');
+    // 把 Google 說的原因一起顯示出來，才知道是金鑰的問題還是別的問題
+    let why = ''; try { why = ((await res.json()).error || {}).message || ''; } catch (e) {}
+    if (/leaked/i.test(why)) throw new Error('這把金鑰被 Google 判定為外流而停用了，請到 Google AI Studio 建立一把新金鑰，再到「⚙ 設定」貼上');
+    if (/referer|referrer|blocked/i.test(why)) throw new Error('這把金鑰有設定使用限制，擋掉了這個網頁。請到 Google AI Studio 建立一把沒有限制的新金鑰（' + why + '）');
+    if (res.status === 400 || res.status === 403) throw new Error('金鑰無法使用（' + res.status + '）' + (why ? '：' + why : '') + '。請到 Google AI Studio 建立新金鑰，再到「⚙ 設定」重新貼上');
+    throw new Error('AI 回應失敗（' + res.status + '）' + (why ? '：' + why : ''));
   }
   const data = await res.json();
   const out = (((data.candidates || [])[0] || {}).content || {}).parts || [];
