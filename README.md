@@ -150,7 +150,12 @@
 
 ![設定](docs/screenshots/06-設定.png)
 
-<!-- TODO（AI 測試）：用真實金鑰實測後，補上 AI 整理結果、照片辨識、教師觀察、班級觀察摘要的截圖 -->
+### AI 實測（Skill 3：事件分類與欄位擷取）
+用真實 Gemini 金鑰測試 5 句老師的口語描述，事件類型 5 題全對；完整結果與評語見 [Skill 3 的 SKILL.md](skills/event-classify/SKILL.md)。
+
+![Skill 3 實測：AI 自動選好事件類型、處理方式、節次並潤飾文字](docs/screenshots/skill3/測試1重測-整理結果.png)
+
+<!-- TODO（AI 測試）：補上照片辨識、教師觀察、班級觀察摘要的截圖 -->
 
 ## 七、隱私原則
 
