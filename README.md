@@ -17,7 +17,6 @@
 | Skill 3：事件分類與欄位擷取 | 自動判斷事件類型、節次、處理方式、是否通知家長，並自動勾選欄位 | 柯旻儀 | [SKILL.md](skills/event-classify/SKILL.md) |
 | Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | 王奕婷 | [SKILL.md](skills/counseling-report/SKILL.md) |
 | Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | 林姿宇 | [SKILL.md](skills/class-insight/SKILL.md) |
-| 備選：家長聯繫訊息撰寫 | 依事件紀錄寫出給家長的聯絡簿或 LINE 訊息草稿，語氣溫和、不指責 | （尚未決定是否採用） | [SKILL.md](skills/parent-message/SKILL.md) |
 
 組員：T11555106 柯旻儀、T11555102 王奕婷、T11555105 吳羿潔、T11555108 陳柏帆、T11555120 林姿宇
 
@@ -121,10 +120,6 @@
 ### 1. 快速記錄（Skill 1、2、3）
 選學生 → 選事件類型（可交給 AI 判斷）→ 用拍照、語音或打字描述 → AI 整理成正式文字 → 老師確認後送出。
 
-Skill 1 實測（吳羿潔）：AI 把老師的口語描述潤飾成正式紀錄文字
-
-<img width="1160" height="607" alt="messageImage_1796816927877" src="https://github.com/user-attachments/assets/ec01b8e8-7835-4800-b0bf-ed0c357472e3" />
-
 ![快速記錄](docs/screenshots/01-快速記錄.png)
 
 手機畫面（實際使用情境）：
@@ -132,7 +127,7 @@ Skill 1 實測（吳羿潔）：AI 把老師的口語描述潤飾成正式紀錄
 <img src="docs/screenshots/07-手機畫面.png" width="320" alt="手機畫面">
 
 ### 2. 紀錄列表
-依學生、事件篩選，保留 AI 整理後的文字與原始輸入，可刪除；每筆紀錄可用「✉ 擬家長訊息」產生給家長的訊息草稿（備選 Skill）。
+依學生、事件篩選，保留 AI 整理後的文字與原始輸入，可刪除。
 
 ![紀錄列表](docs/screenshots/02-紀錄列表.png)
 
@@ -140,14 +135,6 @@ Skill 1 實測（吳羿潔）：AI 把老師的口語描述潤飾成正式紀錄
 選取學生與日期，自動整理成輔導紀錄；AI 撰寫「教師觀察與後續輔導建議」，可直接修改、複製或列印。
 
 ![產生正式紀錄](docs/screenshots/03-產生正式紀錄.png)
-
-Skill 4 實測（王奕婷）：12 號學生兩週的紀錄，AI 歸納出同儕衝突與上課講話兩種類型，並提出 3 點後續輔導建議
-
-![Skill 4 實測：兩週紀錄的教師觀察與建議](skills/counseling-report/1.jpg)
-
-只有 1 筆紀錄時，AI 寫出「目前為單次紀錄，後續將持續觀察」，沒有過度推測
-
-![Skill 4 實測：只有 1 筆紀錄時不過度推測](skills/counseling-report/2.jpg)
 
 ### 4. 統計與 AI 班級觀察摘要（Skill 5）
 事件類型、最常發生的節次、紀錄最多的學生、處理方式；AI 依統計數據寫出班級經營建議，並可展開查看實際送給 AI 的資料。
@@ -165,14 +152,36 @@ Skill 4 實測（王奕婷）：12 號學生兩週的紀錄，AI 歸納出同儕
 
 ![設定](docs/screenshots/06-設定.png)
 
-### AI 實測（Skill 3：事件分類與欄位擷取）
-用真實 Gemini 金鑰測試 5 句老師的口語描述，事件類型 5 題全對；實測發現的問題（時段沒轉成節次、潤飾時加上評價或細節）修改提示詞後重測已改善。完整結果與評語見 [Skill 3 的 SKILL.md](skills/event-classify/SKILL.md)。
+## 七、AI 實測結果
+
+每位組員都用真實的 Gemini 金鑰測試自己的 Skill（只用虛構資料），完整的測試題目、結果與評語寫在各自的 SKILL.md。
+
+### Skill 1：事件文字潤飾（吳羿潔）
+測試 3 句老師的口語描述，AI 都能改寫成以「該生」開頭、包含經過與處理的正式紀錄。→ [測試結果](skills/event-polish/SKILL.md)
+
+<img width="1160" height="607" alt="messageImage_1796816927877" src="https://github.com/user-attachments/assets/ec01b8e8-7835-4800-b0bf-ed0c357472e3" />
+
+### Skill 2：照片／手寫便條辨識（陳柏帆）
+測試手寫便條、聯絡簿照片，AI 能辨識內容並填入欄位；照片和老師的文字不一致時，以老師的文字為準。→ [測試結果](skills/photo-reading/SKILL.md)
+
+<!-- TODO：補上 Skill 2 的 AI 結果截圖 -->
+
+### Skill 3：事件分類與欄位擷取（柯旻儀）
+測試 5 句老師的口語描述，事件類型 5 題全對。實測發現的問題（時段沒轉成節次、潤飾時加上評價或細節）修改提示詞後重測已改善。→ [測試結果](skills/event-classify/SKILL.md)
 
 ![Skill 3 實測：AI 自動選好事件類型、處理方式、節次並潤飾文字](docs/screenshots/skill3/測試1重測-整理結果.png)
 
-<!-- TODO（AI 測試）：補上照片辨識（Skill 2）、班級觀察摘要（Skill 5）的截圖 -->
+### Skill 4：輔導紀錄撰寫（王奕婷）
+以兩週紀錄測試時，AI 歸納出同儕衝突與上課講話兩種類型，並提出 3 點後續輔導建議；只有 1 筆紀錄時，AI 寫出「目前為單次紀錄，後續將持續觀察」，沒有過度推測。→ [測試結果](skills/counseling-report/SKILL.md)
 
-## 七、隱私原則
+<img src="skills/counseling-report/1.jpg" width="49%" alt="Skill 4 實測：兩週紀錄的教師觀察與建議"> <img src="skills/counseling-report/2.jpg" width="49%" alt="Skill 4 實測：只有 1 筆紀錄時不過度推測">
+
+### Skill 5：班級行為數據分析（林姿宇）
+→ [測試結果](skills/class-insight/SKILL.md)
+
+<!-- TODO：補上 Skill 5 的測試結果與 AI 結果截圖 -->
+
+## 八、隱私原則
 
 - 展示用的學生姓名皆為虛構
 - 送給 AI 前會自動移除學生姓名，AI 只看到「該生」；照片只用來辨識，不會儲存
@@ -192,8 +201,7 @@ Skill 4 實測（王奕婷）：12 號學生兩週的紀錄，AI 歸納出同儕
 │   ├── photo-reading/SKILL.md       Skill 2：照片／手寫便條辨識
 │   ├── event-classify/SKILL.md      Skill 3：事件分類與欄位擷取
 │   ├── counseling-report/SKILL.md   Skill 4：輔導紀錄撰寫
-│   ├── class-insight/SKILL.md       Skill 5：班級行為數據分析
-│   └── parent-message/SKILL.md      備選：家長聯繫訊息撰寫
+│   └── class-insight/SKILL.md       Skill 5：班級行為數據分析
 ├── apps-script/Code.gs           後台程式（貼到 Google 試算表的 Apps Script，設定方式見 docs/後台設定說明.md）
 └── docs/
     ├── screenshots/              畫面截圖
