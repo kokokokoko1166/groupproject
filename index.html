@@ -767,6 +767,7 @@ function renderList() {
       '<div class="tags"><span class="tag">' + esc(r.type) + '</span><span class="tag">' + esc(r.action) + '</span>' + (r.notifyParent ? '<span class="tag yes">已通知家長</span>' : '') + '</div>' +
       '<p>' + esc(r.note || '（沒有描述）') + '</p>' + (r.raw ? '<div class="raw">原始輸入：' + esc(r.raw) + '</div>' : '') +
       (parentMsgs[r.id] ? '<div class="insight">' + esc(parentMsgs[r.id]) + '</div>' : '') +
+      (parentErrs[r.id] ? '<div class="status err">' + esc(parentErrs[r.id]) + '</div>' : '') +
       '<div style="text-align:right"><button class="del pm" data-id="' + esc(r.id) + '">✉ 擬家長訊息</button>　<button class="del" data-id="' + esc(r.id) + '">刪除</button></div></div>';
   }).join('') || '<p class="hint">沒有符合的紀錄</p>';
 }
@@ -784,18 +785,22 @@ function setupFilters() {
 }
 
 /* ----- Skill 6：家長聯繫訊息撰寫 ----- */
-const parentMsgs = {}; // 只存在這次開啟的頁面，不會儲存
+const parentMsgs = {}, parentErrs = {}; // 只存在這次開啟的頁面，不會儲存
 async function draftParentMsg(btn) {
   const r = loadRecords().find(function (x) { return x.id === btn.dataset.id; }); if (!r) return;
   btn.disabled = true; btn.textContent = '✉ 撰寫中…';
   try {
     const event = r.time.slice(0, 10) + ' ' + r.period + ' ' + r.type + '：' + stripNames(r.note || '（無描述）') + '；老師處理：' + r.action + (r.notifyParent ? '，已通知家長' : '');
     parentMsgs[r.id] = await callGemini(await skillPrompt('parentMsg', { RULES: RULES, EVENT: event }), false);
-    renderList(); toast('已擬好家長訊息，請確認後再自行傳送');
+    delete parentErrs[r.id];
+    toast('已擬好家長訊息（在這筆紀錄下方），請確認後再自行傳送', 4000);
   } catch (e) {
-    toast(e.message === 'NO_KEY' ? '請先到「⚙ 設定」貼上金鑰' : 'AI 暫時無法使用：' + e.message);
-    btn.disabled = false; btn.textContent = '✉ 擬家長訊息';
+    // 錯誤訊息留在這筆紀錄下方，不會一閃就不見
+    parentErrs[r.id] = e.message === 'NO_KEY' ? '尚未設定 AI 金鑰：請先到「⚙ 設定」貼上金鑰。' : 'AI 暫時無法使用：' + e.message;
   }
+  renderList();
+  const box = document.querySelector('#listBody button.pm[data-id="' + CSS.escape(r.id) + '"]');
+  if (box) box.closest('.rec').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 /* ===== 分頁 3：產生正式紀錄 ===== */
