@@ -17,6 +17,7 @@
 | Skill 3：事件分類與欄位擷取 | 自動判斷事件類型、節次、處理方式、是否通知家長，並自動勾選欄位 | 柯旻儀 | [SKILL.md](skills/event-classify/SKILL.md) |
 | Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | 王奕婷 | [SKILL.md](skills/counseling-report/SKILL.md) |
 | Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | 林姿宇 | [SKILL.md](skills/class-insight/SKILL.md) |
+| Skill 6：家長聯繫訊息撰寫 | 依事件紀錄寫出給家長的聯絡簿或 LINE 訊息草稿，語氣溫和、不指責 | 柯旻儀（組長加做） | [SKILL.md](skills/parent-message/SKILL.md) |
 
 組員：T11555106 柯旻儀、T11555102 王奕婷、T11555105 吳羿潔、T11555108 陳柏帆、T11555120 林姿宇
 
@@ -92,7 +93,7 @@
 | 層級 | 技術 | 狀態 |
 |---|---|---|
 | 前端網頁 | HTML／CSS／JavaScript（單一檔案 `index.html`），部署在 GitHub Pages | ✅ 完成 |
-| AI Skills | 5 個 `skills/*/SKILL.md`，網頁開啟時讀取其中的提示詞 | ✅ 完成，待實際金鑰測試 |
+| AI Skills | 6 個 `skills/*/SKILL.md`，網頁開啟時讀取其中的提示詞 | ✅ 完成，待實際金鑰測試 |
 | AI 模型 | Google Gemini API（自動選用可用的 Flash 模型，支援圖片輸入與 JSON 輸出） | ✅ 完成 |
 | 語音輸入 | 瀏覽器內建 Web Speech API | ✅ 完成 |
 | 資料儲存 | Google 試算表（全組共用）；未連線時存在瀏覽器（localStorage） | ✅ 完成，待實際部署 |
@@ -100,7 +101,7 @@
 
 ### Skill 格式
 
-5 個 Skill 都依照 [Agent Skills 標準](https://agentskills.io/specification)（Anthropic 在 [anthropics/skills](https://github.com/anthropics/skills) 公開的格式）撰寫：
+6 個 Skill 都依照 [Agent Skills 標準](https://agentskills.io/specification)（Anthropic 在 [anthropics/skills](https://github.com/anthropics/skills) 公開的格式）撰寫：
 
 - 每個 Skill 是一個資料夾，裡面有 `SKILL.md`；資料夾名稱和 `name` 欄位相同（例如 `event-polish`）
 - `SKILL.md` 開頭的 YAML 寫 `name`、`description`（做什麼、什麼時候用），負責組員寫在 `metadata.author`
@@ -109,7 +110,7 @@
 ### Skill 如何整合進 Web App
 
 1. 每個 Skill 在 Web App 使用的提示詞，寫在 `SKILL.md`「Web App 使用的提示詞」段落的 `` ```prompt `` 區塊中，`{{變數}}` 由程式填入（例如 `{{TEXT}}` 是老師的描述）
-2. 網頁開啟時讀取 5 個 SKILL.md；**修改 SKILL.md 就能調整 AI 行為，不用改程式**
+2. 網頁開啟時讀取 6 個 SKILL.md；**修改 SKILL.md 就能調整 AI 行為，不用改程式**
 3. 直接雙擊打開 `index.html`（瀏覽器不允許讀取其他檔案）時，自動改用 `index.html` 內建的備用提示詞，功能不受影響
 4. Skill 可以組合：拍照時，Skill 2 的指示會加進 Skill 3 的提示詞，一次完成辨識與分類
 
@@ -127,7 +128,7 @@
 <img src="docs/screenshots/07-手機畫面.png" width="320" alt="手機畫面">
 
 ### 2. 紀錄列表
-依學生、事件篩選，保留 AI 整理後的文字與原始輸入，可刪除。
+依學生、事件篩選，保留 AI 整理後的文字與原始輸入，可刪除；每筆紀錄可按「✉ 擬家長訊息」產生給家長的訊息草稿（Skill 6）。
 
 ![紀錄列表](docs/screenshots/02-紀錄列表.png)
 
@@ -142,7 +143,7 @@
 ![統計](docs/screenshots/04-統計與Skill5.png)
 
 ### 5. 🧩 Skills 一覽
-列出 5 個 Skill 的功能、負責組員、使用位置，以及是否已從 SKILL.md 載入。
+列出 6 個 Skill 的功能、負責組員、使用位置，以及是否已從 SKILL.md 載入。
 
 ![Skills 一覽](docs/screenshots/05-Skills一覽.png)
 
@@ -181,6 +182,11 @@
 
 <!-- TODO：補上 Skill 5 的測試結果與 AI 結果截圖 -->
 
+### Skill 6：家長聯繫訊息撰寫（柯旻儀）
+→ [測試結果](skills/parent-message/SKILL.md)
+
+<!-- TODO：補上 Skill 6 的測試結果與 AI 結果截圖 -->
+
 ## 八、隱私原則
 
 - 展示用的學生姓名皆為虛構
@@ -196,12 +202,13 @@
 
 ```
 ├── index.html                    網頁本體（所有畫面與程式）
-├── skills/                       5 個 AI Skill（每位組員一個）
+├── skills/                       6 個 AI Skill（每位組員至少一個）
 │   ├── event-polish/SKILL.md        Skill 1：事件文字潤飾
 │   ├── photo-reading/SKILL.md       Skill 2：照片／手寫便條辨識
 │   ├── event-classify/SKILL.md      Skill 3：事件分類與欄位擷取
 │   ├── counseling-report/SKILL.md   Skill 4：輔導紀錄撰寫
-│   └── class-insight/SKILL.md       Skill 5：班級行為數據分析
+│   ├── class-insight/SKILL.md       Skill 5：班級行為數據分析
+│   └── parent-message/SKILL.md      Skill 6：家長聯繫訊息撰寫
 ├── apps-script/Code.gs           後台程式（貼到 Google 試算表的 Apps Script，設定方式見 docs/後台設定說明.md）
 └── docs/
     ├── screenshots/              畫面截圖
@@ -220,7 +227,7 @@
 - [x] 拆分成 5 個 Skill（SKILL.md），整合進 Web App，新增 Skill 5 班級觀察摘要
 - [x] 畫面截圖
 - [x] 填上每個 Skill 的負責組員
-- [ ] 用真實金鑰測試 5 個 Skill，把結果填進各 SKILL.md 的測試表格
+- [ ] 用真實金鑰測試 6 個 Skill，把結果填進各 SKILL.md 的測試表格
 - [ ] 確認 GitHub Pages 網址可以開啟
 - [x] 問卷統計圖
 - [ ] 補上理論參考文獻

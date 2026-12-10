@@ -614,7 +614,7 @@ const SKILLS = {
     prompt: '你是協助國小導師撰寫學生輔導紀錄的助手。根據以下事件紀錄，撰寫「教師觀察與後續追蹤」段落，分成兩小段：（一）教師觀察：客觀歸納事件的模式（例如常發生的時段、類型、頻率變化），2～4 句；（二）後續輔導建議：2～3 點具體、可執行的做法，用「1. 2. 3.」列出。{{RULES}}不要使用標題符號或 Markdown，只輸出這兩小段文字。\n事件紀錄：\n{{FACTS}}' },
   insight: { dir: 'class-insight', title: 'Skill 5：班級行為數據分析', where: '統計 → ✨ AI 班級觀察摘要',
     prompt: '你是協助國小導師做班級經營的助手。以下是全班學生行為事件紀錄的統計數據。請參考正向行為支持（PBIS）三級預防的觀念，撰寫兩小段：（一）數據觀察：指出最值得老師注意的 2～3 個模式（例如集中的時段、事件類型、近期變化），3～4 句；（二）班級經營建議：2～3 點具體、可在班上執行的預防或調整做法，用「1. 2. 3.」列出，先寫全班層級的做法，再寫個別學生。{{RULES}}這段是全班摘要，提到個別學生時用座號（例如「3 號」）代替「該生」，不寫姓名。數字只能引用下面提供的數據，不可自行計算比例或推測原因。不要使用標題符號或 Markdown，只輸出這兩小段文字。\n統計數據：\n{{STATS}}' },
-  parentMsg: { dir: 'parent-message', title: '備選 Skill：家長聯繫訊息撰寫', where: '紀錄列表 → ✉ 擬家長訊息', optional: true,
+  parentMsg: { dir: 'parent-message', title: 'Skill 6：家長聯繫訊息撰寫', where: '紀錄列表 → ✉ 擬家長訊息',
     prompt: '你是協助國小導師與家長溝通的助手。根據以下一筆學生行為事件，撰寫一則給家長的聯絡訊息草稿（可用於聯絡簿或 LINE），3～5 句：先問候家長，客觀說明事件經過與老師的處理，提出一件希望家長在家配合的具體事情（以正向鼓勵為主），最後表達願意和家長一起關心孩子。{{RULES}}這則訊息是寫給家長的，學生改稱「孩子」，不寫姓名；語氣溫和、不指責，不使用「屢勸不聽」等負面字眼。只輸出訊息內容。\n事件：{{EVENT}}' }
 };
 const REPO_URL = 'https://github.com/kokokokoko1166/groupproject/blob/main/skills/';
@@ -783,7 +783,7 @@ function setupFilters() {
   };
 }
 
-/* ----- 備選 Skill：家長聯繫訊息撰寫 ----- */
+/* ----- Skill 6：家長聯繫訊息撰寫 ----- */
 const parentMsgs = {}; // 只存在這次開啟的頁面，不會儲存
 async function draftParentMsg(btn) {
   const r = loadRecords().find(function (x) { return x.id === btn.dataset.id; }); if (!r) return;
