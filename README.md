@@ -15,8 +15,8 @@
 | Skill 1：事件文字潤飾 | 把口語、語音或隨手打的字整理成正式、去識別化的紀錄文字 | 吳羿潔 | [SKILL.md](skills/event-polish/SKILL.md) |
 | Skill 2：照片／手寫便條辨識 | 拍下手寫便條或聯絡簿，讓 AI 讀出事件內容 | 陳柏帆 | [SKILL.md](skills/photo-reading/SKILL.md) |
 | Skill 3：事件分類與欄位擷取 | 自動判斷事件類型、節次、處理方式、是否通知家長，並自動勾選欄位 | 柯旻儀 | [SKILL.md](skills/event-classify/SKILL.md) |
-| Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | （待填） | [SKILL.md](skills/counseling-report/SKILL.md) |
-| Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | （待填） | [SKILL.md](skills/class-insight/SKILL.md) |
+| Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | 王奕婷 | [SKILL.md](skills/counseling-report/SKILL.md) |
+| Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | 林姿宇 | [SKILL.md](skills/class-insight/SKILL.md) |
 | 備選：家長聯繫訊息撰寫 | 依事件紀錄寫出給家長的聯絡簿或 LINE 訊息草稿，語氣溫和、不指責 | （尚未決定是否採用） | [SKILL.md](skills/parent-message/SKILL.md) |
 
 組員：T11555106 柯旻儀、T11555102 王奕婷、T11555105 吳羿潔、T11555108 陳柏帆、T11555120 林姿宇
@@ -188,7 +188,7 @@
 - [x] AI 整理文字、照片辨識、撰寫教師觀察（待實際金鑰測試）
 - [x] 拆分成 5 個 Skill（SKILL.md），整合進 Web App，新增 Skill 5 班級觀察摘要
 - [x] 畫面截圖
-- [ ] 填上每個 Skill 的負責組員
+- [x] 填上每個 Skill 的負責組員
 - [ ] 用真實金鑰測試 5 個 Skill，把結果填進各 SKILL.md 的測試表格
 - [ ] 確認 GitHub Pages 網址可以開啟
 - [ ] 上傳問卷資料與統計圖、補上理論參考文獻

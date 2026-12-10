@@ -2,13 +2,13 @@
 name: counseling-report
 description: 根據某位學生一段期間內的行為事件紀錄，以 ABC 行為分析與正向行為支持（PBIS）撰寫輔導紀錄中的「教師觀察」與「後續輔導建議」。當老師需要撰寫學生輔導紀錄、個案觀察或期末輔導摘要時使用。
 metadata:
-  author: "（待填）"
+  author: "王奕婷"
   version: "1.0"
 ---
 
 # Skill 4：輔導紀錄撰寫
 
-> 負責組員：見上方 `metadata.author`（請填上自己的名字）
+> 負責組員：王奕婷
 
 ## 功能說明
 
