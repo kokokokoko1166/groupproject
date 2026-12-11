@@ -80,13 +80,20 @@
 
 | 理論 | 在本專題的應用 |
 |---|---|
-| **ABC 行為分析**（Antecedent 前因 → Behavior 行為 → Consequence 後果） | 紀錄欄位依此設計：節次與情境（前因）→ 事件描述（行為）→ 處理方式（後果）。Skill 4 依此歸納學生的行為模式 |
-| **正向行為支持 PBIS**（三級預防） | Skill 5 先提出全班層級的預防做法（第一級），再針對高頻學生（第二級），必要時轉介輔導室（第三級）；Skill 4 的建議著重預防與正向增強，而非處罰 |
+| **ABC 行為分析**（Antecedent 前因 → Behavior 行為 → Consequence 後果） | 紀錄欄位依此設計：節次與情境（前因）→ 事件描述（行為）→ 處理方式（後果）。蒐集 ABC 資料能找出最常出現的觸發條件與後果，推論行為背後的功能（逃避、尋求關注等），Skill 4 依此歸納學生的行為模式（Idaho SESTA, 2022） |
+| **正向行為支持 PBIS**（三級預防） | Skill 5 先提出全班層級的預防做法（第一級），再針對高頻學生（第二級），必要時轉介輔導室（第三級）；Skill 4 的建議著重預防與正向增強，而非處罰。PBIS 強調以系統性的行為紀錄取代主觀印象，並用數據追蹤介入成效、作為親師溝通的客觀基礎（謝宜秦，2025） |
 | **資料導向決策**（Data-driven decision making） | 統計頁與 Skill 5 以紀錄數據找出時段與情境的規律，取代憑印象判斷 |
-| **人機協作**（Human-in-the-loop） | AI 只負責整理與建議，所有文字都由老師確認、可修改後才送出或列印 |
-| **個資保護與去識別化** | 送給 AI 前自動把姓名換成「同學」；Skill 5 只送統計數字與座號 |
+| **人機協作**（Human-in-the-loop） | AI 只負責整理與建議，所有文字都由老師確認、可修改後才送出或列印。研究指出提示工程能提升 AI 的表現，但在高風險領域仍需要人類驗證與防護機制（Ben yahia et al., 2026）；各 Skill 的提示詞即依此設計 |
+| **個資保護與去識別化** | 送給 AI 前自動把姓名換成「同學」；Skill 5 只送統計數字與座號。去識別化不必然犧牲資料的用處，關鍵是保留任務需要的資訊、弱化不必要的細節（Stinar et al., 2024） |
 
-<!-- TODO（文件與報告）：補上理論的參考文獻 -->
+### 參考文獻
+
+- 謝宜秦（2025）。國小學生輔導管教問題之分析與建議：以正向行為支持為基礎。*臺灣教育評論月刊，14*（11），176–183。
+- Ben yahia, A., El Harrak, E. F., Kadir, I., Chisembe, S., Abdallaoui, A., El-Hmaidi, A., & Dehbi, A. (2026). Speaking to machines: A critical review of prompt engineering as a 21st-century competency, automatic optimization, and human–AI collaboration. *Array, 32*, 101321. https://doi.org/10.1016/j.array.2026.101321
+- Idaho SESTA. (2022). *Conducting a functional behavior assessment: A technical handbook*. Idaho Special Education Support and Technical Assistance.
+- Stinar, F., Xiong, Z., & Bosch, N. (2024). An approach to improve *k*-anonymization practices in educational data mining. *Journal of Educational Data Mining, 16*(1), 61–83.
+
+<!-- TODO（文件與報告）：補上「資料導向決策」的參考文獻（柯旻儀） -->
 
 ## 五、技術架構
 
@@ -165,7 +172,7 @@
 ### Skill 2：照片／手寫便條辨識（陳柏帆）
 測試手寫便條、聯絡簿照片，AI 能辨識內容並填入欄位；照片和老師的文字不一致時，以老師的文字為準。→ [測試結果](skills/photo-reading/SKILL.md)
 
-<!-- TODO：補上 Skill 2 的 AI 結果截圖 -->
+<img src="skills/photo-reading/1.png" width="600" alt="Skill 2 實測：上傳手寫便條「國語作業未交，請家長協助」，AI 選好未交作業、聯絡家長並寫出正式紀錄">
 
 ### Skill 3：事件分類與欄位擷取（柯旻儀）
 測試 5 句老師的口語描述，事件類型 5 題全對。實測發現的問題（時段沒轉成節次、潤飾時加上評價或細節）修改提示詞後重測已改善。→ [測試結果](skills/event-classify/SKILL.md)
