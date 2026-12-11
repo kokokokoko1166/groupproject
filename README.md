@@ -229,14 +229,14 @@
 - [x] 建立 Repo 與分工
 - [x] 前端展示版：快速記錄、紀錄列表、正式紀錄、統計
 - [x] 語音輸入
-- [x] AI 整理文字、照片辨識、撰寫教師觀察（待實際金鑰測試）
-- [x] 拆分成 5 個 Skill（SKILL.md），整合進 Web App，新增 Skill 5 班級觀察摘要
+- [x] AI 整理文字、照片辨識、撰寫教師觀察
+- [x] 拆分成 6 個 Skill（SKILL.md），整合進 Web App（含 Skill 5 班級觀察摘要、Skill 6 家長聯繫訊息）
 - [x] 畫面截圖
 - [x] 填上每個 Skill 的負責組員
-- [ ] 用真實金鑰測試 6 個 Skill，把結果填進各 SKILL.md 的測試表格
+- [ ] 用真實金鑰測試 6 個 Skill，把結果填進各 SKILL.md 的測試表格（Skill 1～4 已完成，Skill 5、6 待補）
 - [ ] 確認 GitHub Pages 網址可以開啟
 - [x] 問卷統計圖
-- [ ] 補上理論參考文獻
+- [x] 補上理論參考文獻
 - [x] 完成 Apps Script 後台程式與前端串接（`Code.gs`、`index.html`）
 - [ ] 依 [後台設定說明](docs/後台設定說明.md) 建立 Google 試算表並部署（柯旻儀）
 - [ ] 手機實測與修正
