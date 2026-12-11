@@ -82,18 +82,17 @@
 |---|---|
 | **ABC 行為分析**（Antecedent 前因 → Behavior 行為 → Consequence 後果） | 紀錄欄位依此設計：節次與情境（前因）→ 事件描述（行為）→ 處理方式（後果）。蒐集 ABC 資料能找出最常出現的觸發條件與後果，推論行為背後的功能（逃避、尋求關注等），Skill 4 依此歸納學生的行為模式（Idaho SESTA, 2022） |
 | **正向行為支持 PBIS**（三級預防） | Skill 5 先提出全班層級的預防做法（第一級），再針對高頻學生（第二級），必要時轉介輔導室（第三級）；Skill 4 的建議著重預防與正向增強，而非處罰。PBIS 強調以系統性的行為紀錄取代主觀印象，並用數據追蹤介入成效、作為親師溝通的客觀基礎（謝宜秦，2025） |
-| **資料導向決策**（Data-driven decision making） | 統計頁與 Skill 5 以紀錄數據找出時段與情境的規律，取代憑印象判斷 |
+| **資料導向決策**（Data-driven decision making） | 統計頁與 Skill 5 以紀錄數據找出時段與情境的規律，取代憑印象判斷。學校以數據與證據取代主觀印象做決策已成趨勢，但教師常因數據與報表工作負擔過重、缺乏專業分析人力而難以落實（陳文正，2026）；本專題讓紀錄在輸入當下就結構化，自動產生統計，減輕老師整理資料的負擔 |
 | **人機協作**（Human-in-the-loop） | AI 只負責整理與建議，所有文字都由老師確認、可修改後才送出或列印。研究指出提示工程能提升 AI 的表現，但在高風險領域仍需要人類驗證與防護機制（Ben yahia et al., 2026）；各 Skill 的提示詞即依此設計 |
 | **個資保護與去識別化** | 送給 AI 前自動把姓名換成「同學」；Skill 5 只送統計數字與座號。去識別化不必然犧牲資料的用處，關鍵是保留任務需要的資訊、弱化不必要的細節（Stinar et al., 2024） |
 
 ### 參考文獻
 
+- 陳文正（2026）。偏鄉國民小學校園數據治理的挑戰與建議：以校園治理實務為例。*臺灣教育評論月刊，15*（4），32–39。
 - 謝宜秦（2025）。國小學生輔導管教問題之分析與建議：以正向行為支持為基礎。*臺灣教育評論月刊，14*（11），176–183。
 - Ben yahia, A., El Harrak, E. F., Kadir, I., Chisembe, S., Abdallaoui, A., El-Hmaidi, A., & Dehbi, A. (2026). Speaking to machines: A critical review of prompt engineering as a 21st-century competency, automatic optimization, and human–AI collaboration. *Array, 32*, 101321. https://doi.org/10.1016/j.array.2026.101321
 - Idaho SESTA. (2022). *Conducting a functional behavior assessment: A technical handbook*. Idaho Special Education Support and Technical Assistance.
 - Stinar, F., Xiong, Z., & Bosch, N. (2024). An approach to improve *k*-anonymization practices in educational data mining. *Journal of Educational Data Mining, 16*(1), 61–83.
-
-<!-- TODO（文件與報告）：補上「資料導向決策」的參考文獻（柯旻儀） -->
 
 ## 五、技術架構
 
