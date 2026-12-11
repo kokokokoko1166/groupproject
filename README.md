@@ -234,9 +234,9 @@
 - [x] 畫面截圖
 - [x] 填上每個 Skill 的負責組員
 - [ ] 用真實金鑰測試 6 個 Skill，把結果填進各 SKILL.md 的測試表格（Skill 1～4 已完成，Skill 5、6 待補）
-- [ ] 確認 GitHub Pages 網址可以開啟
+- [x] 確認 GitHub Pages 網址可以開啟
 - [x] 問卷統計圖
 - [x] 補上理論參考文獻
 - [x] 完成 Apps Script 後台程式與前端串接（`Code.gs`、`index.html`）
 - [ ] 依 [後台設定說明](docs/後台設定說明.md) 建立 Google 試算表並部署（柯旻儀）
-- [ ] 手機實測與修正
+- [x] 手機實測與修正
