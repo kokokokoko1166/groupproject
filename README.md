@@ -17,7 +17,7 @@
 | Skill 3：事件分類與欄位擷取 | 自動判斷事件類型、節次、處理方式、是否通知家長，並自動勾選欄位 | 柯旻儀 | [SKILL.md](skills/event-classify/SKILL.md) |
 | Skill 4：輔導紀錄撰寫 | 依據 ABC 行為分析與 PBIS，撰寫「教師觀察與後續輔導建議」 | 王奕婷 | [SKILL.md](skills/counseling-report/SKILL.md) |
 | Skill 5：班級行為數據分析 | 讀取全班統計數據，寫出班級觀察摘要與班級經營建議 | 林姿宇 | [SKILL.md](skills/class-insight/SKILL.md) |
-| Skill 6：家長聯繫訊息撰寫 | 依事件紀錄寫出給家長的聯絡簿或 LINE 訊息草稿，語氣溫和、不指責 | 柯旻儀（組長加做） | [SKILL.md](skills/parent-message/SKILL.md) |
+| Skill 6：家長聯繫訊息撰寫 | 依事件紀錄寫出給家長的聯絡簿或 LINE 訊息草稿，語氣溫和、不指責 | 柯旻儀 | [SKILL.md](skills/parent-message/SKILL.md) |
 
 組員：T11555106 柯旻儀、T11555102 王奕婷、T11555105 吳羿潔、T11555108 陳柏帆、T11555120 林姿宇
 
