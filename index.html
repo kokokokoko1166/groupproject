@@ -313,6 +313,13 @@ function who(seat) { return seat + ' 號 ' + nameOf(seat); }
 function pad(n) { return String(n).padStart(2, '0'); }
 function fmtDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 function fmtTime(d) { return fmtDate(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+// 舊版後台會把時間傳成「Thu Dec 17 2026 10:14:00 GMT+0800 …」，在這裡轉回「2026-12-17 10:14」
+function normTime(t) {
+  const s = String(t || '');
+  if (/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(s)) return s;
+  const d = new Date(s.replace(/\s*\(.*\)\s*$/, ''));
+  return isNaN(d) ? s : fmtTime(d);
+}
 
 function demoRecords() {
   // 以今天為基準，產生近兩週的假資料
@@ -407,7 +414,7 @@ async function loadFromSheet(conf) {
   SEAT_COUNT = Math.max.apply(null, students.map(function (x) { return x.seat; }));
   ROSTER = []; students.forEach(function (x) { ROSTER[x.seat - 1] = x.name; });
   TYPES = types;
-  sheetRecords = all[2]; sheetMode = true;
+  sheetRecords = all[2].map(function (r) { r.time = normTime(r.time); return r; }); sheetMode = true;
   $('storageNote').textContent = '已連線 Google 試算表：紀錄存在全組共用的試算表（' + sheetRecords.length + ' 筆）。';
   setupRecordForm(); setupFilters(); setupReport(); renderAll();
 }
