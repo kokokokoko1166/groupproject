@@ -397,7 +397,7 @@ kbd{font-family:var(--mono);background:#fff;border:2px solid var(--ink);border-r
 .plan .st{background:var(--yellow);transform:rotate(-2deg)}
 .crowd{margin-top:64px;gap:10px}.crowd .pp2{width:104px}.crowd svg{width:104px;height:162px}
 .big3{margin-top:64px}.b3{padding:34px 32px}
-.skrow{margin-top:44px}.sk2{padding:38px 30px}.sk2 .e{width:120px;height:120px;font-size:76px}.sk2 h3{font-size:42px}.sk2 small{font-size:22px}
+.skrow{margin-top:44px}.sk2{padding:38px 30px}.sk2 .e{width:120px;height:120px;font-size:76px}.sk2 h3{font-size:42px}.sk2 small{font-size:22px}.sk2 .sl{display:block;font-size:24px;font-weight:800;margin-top:6px}.sk2 .e{flex:none}
 .hint{margin-top:44px;font-size:24px}
 .th{min-height:450px;padding:34px 24px}.th h3{font-size:32px;margin-top:6px}.th .use{font-size:25px;margin-top:26px}
 .hyp{margin-top:60px}.hy{padding:40px 28px}.hy .em{font-size:110px;margin-top:26px}.hy h3{font-size:46px;margin:22px 0 18px}.hy .q{font-size:23px}
@@ -472,6 +472,78 @@ body.modal #road{opacity:0;pointer-events:none}
 .xc u{text-decoration:line-through 3px #E0402F}
 .xc em{font-style:normal;background:#fff;border-radius:6px;padding:0 6px}
 .xa{font-style:normal;font-size:36px;font-weight:900;align-self:center}
+.slide-off{display:none!important}
+.stk .sid{display:block;font-family:var(--mono);font-size:.78em;font-weight:800;color:#3D3D55!important;opacity:1;margin-top:2px;text-align:center}
+#s-need .src{position:absolute;left:96px;bottom:110px;font-size:20px;font-weight:700;color:#5D5D74;background:#fff;border:2.5px dashed #9A9AAE;border-radius:999px;padding:6px 18px}
+
+.sd2wrap{position:absolute;left:90px;top:238px;width:830px;height:560px}
+.sd2{width:100%;height:100%;overflow:visible;font-family:'Noto Sans TC',sans-serif}
+.sd2 .arc{fill:none;stroke:#FF5A4A;stroke-width:13;stroke-linecap:round;transition:stroke .6s}
+.sd2 .pol circle,.sd2 .pc{fill:#fff;stroke:#24243A;stroke-width:3}
+.sd2 .pol text,.sd2 .pt{font-size:28px;font-weight:900;text-anchor:middle;fill:#24243A}
+.sd2 .nd .bg{fill:#fff;stroke:#24243A;stroke-width:4}
+.sd2 .bg.ai{fill:#EDE6FF}
+.sd2 .sh{fill:#24243A}
+.sd2 .em{font-size:52px;text-anchor:middle}
+.sd2 .lb{font-size:26px;font-weight:900;fill:#24243A;paint-order:stroke;stroke:#FFF8EC;stroke-width:8px}
+.sd2 .sub{font-size:17px;font-weight:700;text-anchor:middle;fill:#6B5BB5}
+.sd2 .st rect{fill:#FF5A4A;stroke:#24243A;stroke-width:3;transition:fill .5s}
+.sd2 .st text{font-size:18px;font-weight:900;text-anchor:middle;fill:#fff}
+.sd2 .aiar{stroke:#8B6BFF;stroke-width:9;stroke-dasharray:4 14;stroke-linecap:round;fill:none}
+.sd2 .rlab rect{fill:#FFE3DF;stroke:#24243A;stroke-width:3;transition:fill .5s}
+.sd2 .rlab text{font-size:19px;font-weight:900;text-anchor:middle;fill:#24243A}
+.sd2 .hap{display:none}
+#s-sd.ph3 .sd2 .hap{display:inline}#s-sd.ph3 .sd2 .sad{display:none}
+#s-sd.ph3 .sd2 .arc{stroke:#22B07D}
+#s-sd.ph3 .sd2 .st rect{fill:#22B07D}
+#s-sd.ph3 .sd2 .rlab rect{fill:#D7F5E8}
+/* reveal */
+.sd2 .nd,.sd2 .pol,.sd2 .st,.sd2 .ai{opacity:0;transition:opacity .35s}
+#s-sd.ph1 .sd2 .nd{opacity:1;transition-delay:calc(var(--i)*.15s)}
+#s-sd.ph1 .sd2 .pol{opacity:1;transition-delay:calc(var(--i)*.4s + 1s)}
+#s-sd.ph1 .sd2 .st{opacity:1;transition-delay:2.8s}
+#s-sd.ph2 .sd2 .ai{opacity:1;transition-delay:calc(var(--i)*.5s)}
+#s-sd.ph2 .sd2 .aiar{animation:sd2flow 1s linear infinite}
+@keyframes sd2flow{to{stroke-dashoffset:-18}}
+.sd2side{position:absolute;left:1060px;top:250px;width:470px;display:flex;flex-direction:column;gap:20px}
+.sd2st{all:unset;cursor:pointer;display:grid;grid-template-columns:58px 1fr;column-gap:16px;align-items:center;padding:20px 22px;border:3px solid #24243A;border-radius:22px;background:#fff;box-shadow:var(--sh-s);opacity:.4;transition:opacity .3s,transform .3s}
+.sd2st:not(.on)>*{opacity:.4}.sd2st:not(.on){background:#F4F1EA}.sd2st.on{opacity:1;transform:translateX(-8px) rotate(-1deg)}
+.sd2st .n{grid-row:span 2;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3px solid #24243A;font-weight:900;font-size:26px;color:#fff}
+.sd2st .n.r{background:#FF5A4A}.sd2st .n.p{background:#8B6BFF}.sd2st .n.g{background:#22B07D}
+.sd2st b{font-size:32px;font-weight:900;line-height:1.2}
+.sd2st small{font-size:21px;font-weight:700;color:#4A4A62}
+.sd2leg{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:18px;font-weight:700;color:#5D5D74;margin-top:4px}
+.sd2leg i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2.5px solid #24243A;background:#fff;color:#24243A;font-weight:900;margin-right:6px}
+.sd2leg em{font-style:normal;font-size:16px;background:#fff;border:2px dashed #9A9AAE;border-radius:999px;padding:3px 14px}
+
+.mmshot{position:absolute;left:70px;top:235px;width:520px;border:4px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
+.mmshot .bar{height:30px;background:#24243A;display:flex;align-items:center;gap:6px;padding:0 12px}
+.mmshot .bar i{width:10px;height:10px;border-radius:50%;background:#FF6B5B}.mmshot .bar i+i{background:#FFC94A}.mmshot .bar i+i+i{background:#3DCC9A}
+.mmshot .bar span{margin-left:10px;color:#fff;font-size:14px;font-weight:700}
+.mmshot img{display:block;width:100%;height:536px;object-fit:cover;object-position:top}
+.mmlines{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none;overflow:visible}
+.mmlines path{stroke:#24243A;stroke-width:3.5;stroke-dasharray:7 7;fill:none}
+.mmlines circle{fill:none;stroke:#FF6B5B;stroke-width:5}
+.mmin{position:absolute;left:688px;top:240px;width:330px;display:flex;flex-direction:column;gap:18px}
+.mi{display:flex;align-items:center;gap:14px;height:120px;padding:0 18px;background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:var(--sh-s)}
+.mi .e{flex:none;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);background:var(--c);display:grid;place-items:center;font-size:38px}
+.mi b{display:block;font-size:30px;font-weight:900;line-height:1.2}
+.mi small{display:block;font-size:17px;font-weight:700;color:#4A4A62;line-height:1.4}
+.mmflow{position:absolute;left:1065px;top:235px;width:470px;background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:var(--sh);padding:18px 22px 20px}
+.mmflow .mt{font-size:22px;font-weight:900;color:#5D5D74;margin-bottom:8px}
+.mmflow .ms{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:9px 14px}
+.mmflow .ms .e{font-size:32px}
+.mmflow .ms b{display:block;font-size:22px;font-weight:900;line-height:1.25}
+.mmflow .ms small{display:block;font-size:15px;font-weight:700;color:#5D5D74}
+.mmflow .ms .who{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.mmflow .mar{text-align:center;font-size:20px;font-weight:900;line-height:1.1;margin:2px 0}
+.mmflow #mechBtn{margin-top:16px;width:100%;justify-content:center;font-size:18px}
+#s-skills .skrow{margin-top:26px}#s-skills .sk2{padding:22px 30px}
+.tech{position:absolute;left:96px;right:96px;bottom:96px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:18px;font-weight:800}
+.tech span{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px}
+.tech .tl{background:var(--ink);color:#fff}
+.tech .tip{margin-left:auto;border-style:dashed;color:#5D5D74}
+
 </style>
 </head>
 <body>
@@ -484,12 +556,12 @@ body.modal #road{opacity:0;pointer-events:none}
   <span class="tag p">✦ 期末專題・AI 教師助手</span>
   <h1 class="cover-title p" style="--d:1;margin-top:40px">學生行為事件<br><span class="w" style="background:var(--yellow)">與輔導</span><span class="w" style="background:var(--mint);transform:rotate(-2deg)">紀錄</span><span class="w" style="background:var(--sky);color:#fff;transform:rotate(1.5deg)">整理</span></h1>
   <p class="cover-sub p" style="--d:2;font-size:38px;margin-top:40px">說一句話，<span class="hl" style="--c:#FFD6D0">AI 幫老師整理成紀錄</span></p>
-  <div class="team p" style="--d:4;margin-top:70px"><span class="stk">柯旻儀</span><span class="stk">王奕婷</span><span class="stk">吳羿潔</span><span class="stk">陳柏帆</span><span class="stk">林姿宇</span></div>
+  <div class="team p" style="--d:4;margin-top:70px"><span class="stk">柯旻儀<small class="sid">T11555106</small></span><span class="stk">王奕婷<small class="sid">T11555102</small></span><span class="stk">吳羿潔<small class="sid">T11555105</small></span><span class="stk">陳柏帆<small class="sid">T11555108</small></span><span class="stk">林姿宇<small class="sid">T11555120</small></span></div>
   <div class="mascot p" style="--d:3"><div class="bubble" style="left:-10px;top:-20px">按 → 開始！</div><svg viewBox="0 0 330 380" id="mascotSvg"></svg></div>
 </section>
 
 <!-- ========== 目錄 ========== -->
-<section class="slide" id="s-agenda" data-t="今天要講什麼">
+<section class="slide-off" id="s-agenda" data-t="今天要講什麼">
   <span class="tag p">📌 今天的報告，回答 4 個問題</span>
   <div class="agenda">
     <button class="ag p c1" style="--d:1" data-go="s-story"><span class="num">1</span><b>為什麼要做？</b><p>老師很忙，沒空寫紀錄</p><small>動畫・問卷 13 位老師</small></button>
@@ -523,26 +595,105 @@ body.modal #road{opacity:0;pointer-events:none}
     <div class="b3 p" style="--d:5;--c:#FFF1C9"><div class="n"><span data-count="10">0</span><small>/13</small></div><p>😩 覺得行政工作<br><b>影響教學</b></p></div>
     <div class="b3 p" style="--d:6;--c:#C9F2E1"><div class="n"><span data-count="13">0</span><small>/13</small></div><p>🙆 老師把關的話<br><b>願意用 AI</b></p></div>
   </div>
+  <p class="src p" style="--d:7">📋 資料來源：本組自編「國小教師需求問卷」，共 13 位現職國小老師填答</p>
+</section>
+
+<!-- ========== 系統動力學 ========== -->
+<section class="slide" id="s-sd" data-ch="1" data-t="系統動力學">
+  <span class="tag p ptag"><b class="cn c1">❶</b>系統動力學：問題為什麼越滾越大？</span>
+  <h2 class="p" style="--d:1">老師越忙，<span class="hl" style="--c:#FFD6D0">問題越多</span></h2>
+  <div class="sd2wrap p" style="--d:2"><svg class="sd2" viewBox="0 -30 1000 674" role="img" aria-label="系統動力學因果迴路圖">
+<defs>
+<marker id="sd2m-r" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF5A4A"/></marker>
+<marker id="sd2m-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22B07D"/></marker>
+<marker id="sd2m-p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8B6BFF"/></marker>
+</defs>
+<path class="arc" style="--i:0" d="M534.3 119.6 A220 220 0 0 1 643.4 194.6" marker-end="url(#sd2m-r)"/>
+<path class="arc" style="--i:1" d="M690.0 326.2 A220 220 0 0 1 652.4 453.0" marker-end="url(#sd2m-r)"/>
+<path class="arc" style="--i:2" d="M541.6 538.0 A220 220 0 0 1 409.4 541.5" marker-end="url(#sd2m-r)"/>
+<path class="arc" style="--i:3" d="M294.3 462.4 A220 220 0 0 1 250.1 337.7" marker-end="url(#sd2m-r)"/>
+<path class="arc" style="--i:4" d="M289.8 203.8 A220 220 0 0 1 394.8 123.3" marker-end="url(#sd2m-r)"/>
+<g class="pol" style="--i:0" transform="translate(599.3 152.0)"><circle r="19"/><text y="8">+</text></g>
+<g class="pol" style="--i:1" transform="translate(679.2 398.0)"><circle r="19"/><text y="8">−</text></g>
+<g class="pol" style="--i:2" transform="translate(470.0 550.0)"><circle r="19"/><text y="8">+</text></g>
+<g class="pol" style="--i:3" transform="translate(260.8 398.0)"><circle r="19"/><text y="8">+</text></g>
+<g class="pol" style="--i:4" transform="translate(340.7 152.0)"><circle r="19"/><text y="8">−</text></g>
+<g class="tch" transform="translate(412 234) scale(.8)"><g class="sad"><g shape-rendering="crispEdges"><rect x="32" y="168" width="8" height="8" fill="#24243A"/><rect x="40" y="168" width="8" height="8" fill="#FFD9B8"/><rect x="48" y="168" width="8" height="8" fill="#24243A"/><rect x="64" y="168" width="8" height="8" fill="#24243A"/><rect x="72" y="168" width="8" height="8" fill="#FFD9B8"/><rect x="80" y="168" width="8" height="8" fill="#24243A"/><rect x="32" y="176" width="8" height="8" fill="#24243A"/><rect x="40" y="176" width="8" height="8" fill="#FFD9B8"/><rect x="48" y="176" width="8" height="8" fill="#24243A"/><rect x="64" y="176" width="8" height="8" fill="#24243A"/><rect x="72" y="176" width="8" height="8" fill="#FFD9B8"/><rect x="80" y="176" width="8" height="8" fill="#24243A"/><rect x="32" y="184" width="24" height="8" fill="#24243A"/><rect x="64" y="184" width="24" height="8" fill="#24243A"/><rect x="24" y="192" width="32" height="8" fill="#24243A"/><rect x="64" y="192" width="32" height="8" fill="#24243A"/><rect x="8" y="64" width="8" height="8" fill="#24243A"/><rect x="104" y="64" width="8" height="8" fill="#24243A"/><rect x="0" y="72" width="8" height="8" fill="#24243A"/><rect x="8" y="72" width="8" height="8" fill="#FFD9B8"/><rect x="16" y="72" width="8" height="8" fill="#24243A"/><rect x="96" y="72" width="8" height="8" fill="#24243A"/><rect x="104" y="72" width="8" height="8" fill="#FFD9B8"/><rect x="112" y="72" width="8" height="8" fill="#24243A"/><rect x="-8" y="80" width="8" height="8" fill="#24243A"/><rect x="0" y="80" width="8" height="8" fill="#FFD9B8"/><rect x="8" y="80" width="8" height="8" fill="#24243A"/><rect x="104" y="80" width="8" height="8" fill="#24243A"/><rect x="112" y="80" width="8" height="8" fill="#FFD9B8"/><rect x="120" y="80" width="8" height="8" fill="#24243A"/><rect x="-8" y="88" width="8" height="8" fill="#24243A"/><rect x="0" y="88" width="8" height="8" fill="#FFD9B8"/><rect x="8" y="88" width="8" height="8" fill="#24243A"/><rect x="104" y="88" width="8" height="8" fill="#24243A"/><rect x="112" y="88" width="8" height="8" fill="#FFD9B8"/><rect x="120" y="88" width="8" height="8" fill="#24243A"/><rect x="-8" y="96" width="8" height="8" fill="#24243A"/><rect x="0" y="96" width="8" height="8" fill="#FFD9B8"/><rect x="8" y="96" width="8" height="8" fill="#24243A"/><rect x="104" y="96" width="8" height="8" fill="#24243A"/><rect x="112" y="96" width="8" height="8" fill="#FFD9B8"/><rect x="120" y="96" width="8" height="8" fill="#24243A"/><rect x="-8" y="104" width="8" height="8" fill="#24243A"/><rect x="0" y="104" width="8" height="8" fill="#FFD9B8"/><rect x="8" y="104" width="8" height="8" fill="#24243A"/><rect x="104" y="104" width="8" height="8" fill="#24243A"/><rect x="112" y="104" width="8" height="8" fill="#FFD9B8"/><rect x="120" y="104" width="8" height="8" fill="#24243A"/><rect x="0" y="112" width="8" height="8" fill="#24243A"/><rect x="8" y="112" width="8" height="8" fill="#FFD9B8"/><rect x="16" y="112" width="8" height="8" fill="#24243A"/><rect x="96" y="112" width="8" height="8" fill="#24243A"/><rect x="104" y="112" width="8" height="8" fill="#FFD9B8"/><rect x="112" y="112" width="8" height="8" fill="#24243A"/><rect x="8" y="120" width="8" height="8" fill="#24243A"/><rect x="104" y="120" width="8" height="8" fill="#24243A"/><rect x="48" y="0" width="24" height="8" fill="#24243A"/><rect x="40" y="8" width="8" height="8" fill="#24243A"/><rect x="48" y="8" width="24" height="8" fill="#3B2C28"/><rect x="72" y="8" width="8" height="8" fill="#24243A"/><rect x="32" y="16" width="16" height="8" fill="#24243A"/><rect x="48" y="16" width="24" height="8" fill="#3B2C28"/><rect x="72" y="16" width="16" height="8" fill="#24243A"/><rect x="24" y="24" width="8" height="8" fill="#24243A"/><rect x="32" y="24" width="56" height="8" fill="#3B2C28"/><rect x="88" y="24" width="8" height="8" fill="#24243A"/><rect x="16" y="32" width="8" height="8" fill="#24243A"/><rect x="24" y="32" width="72" height="8" fill="#3B2C28"/><rect x="96" y="32" width="8" height="8" fill="#24243A"/><rect x="16" y="40" width="8" height="8" fill="#24243A"/><rect x="24" y="40" width="24" height="8" fill="#3B2C28"/><rect x="48" y="40" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="40" width="24" height="8" fill="#3B2C28"/><rect x="96" y="40" width="8" height="8" fill="#24243A"/><rect x="16" y="48" width="8" height="8" fill="#24243A"/><rect x="24" y="48" width="8" height="8" fill="#3B2C28"/><rect x="32" y="48" width="56" height="8" fill="#FFD9B8"/><rect x="88" y="48" width="8" height="8" fill="#3B2C28"/><rect x="96" y="48" width="8" height="8" fill="#24243A"/><rect x="16" y="56" width="8" height="8" fill="#24243A"/><rect x="24" y="56" width="8" height="8" fill="#3B2C28"/><rect x="32" y="56" width="8" height="8" fill="#FFFFFF"/><rect x="40" y="56" width="8" height="8" fill="#24243A"/><rect x="48" y="56" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="56" width="8" height="8" fill="#FFFFFF"/><rect x="80" y="56" width="8" height="8" fill="#24243A"/><rect x="88" y="56" width="8" height="8" fill="#3B2C28"/><rect x="96" y="56" width="8" height="8" fill="#24243A"/><rect x="16" y="64" width="8" height="8" fill="#24243A"/><rect x="24" y="64" width="8" height="8" fill="#3B2C28"/><rect x="32" y="64" width="16" height="8" fill="#24243A"/><rect x="48" y="64" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="64" width="16" height="8" fill="#24243A"/><rect x="88" y="64" width="8" height="8" fill="#3B2C28"/><rect x="96" y="64" width="8" height="8" fill="#24243A"/><rect x="16" y="72" width="8" height="8" fill="#24243A"/><rect x="24" y="72" width="16" height="8" fill="#FF9AA8"/><rect x="40" y="72" width="16" height="8" fill="#FFD9B8"/><rect x="56" y="72" width="8" height="8" fill="#24243A"/><rect x="64" y="72" width="16" height="8" fill="#FFD9B8"/><rect x="80" y="72" width="16" height="8" fill="#FF9AA8"/><rect x="96" y="72" width="8" height="8" fill="#24243A"/><rect x="16" y="80" width="8" height="8" fill="#24243A"/><rect x="24" y="80" width="24" height="8" fill="#FFD9B8"/><rect x="48" y="80" width="8" height="8" fill="#24243A"/><rect x="56" y="80" width="8" height="8" fill="#FFD9B8"/><rect x="64" y="80" width="8" height="8" fill="#24243A"/><rect x="72" y="80" width="24" height="8" fill="#FFD9B8"/><rect x="96" y="80" width="8" height="8" fill="#24243A"/><rect x="24" y="88" width="8" height="8" fill="#24243A"/><rect x="32" y="88" width="56" height="8" fill="#FFD9B8"/><rect x="88" y="88" width="8" height="8" fill="#24243A"/><rect x="32" y="96" width="16" height="8" fill="#24243A"/><rect x="48" y="96" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="96" width="16" height="8" fill="#24243A"/><rect x="24" y="104" width="8" height="8" fill="#24243A"/><rect x="32" y="104" width="16" height="8" fill="#FF6B5B"/><rect x="48" y="104" width="24" height="8" fill="#FFFFFF"/><rect x="72" y="104" width="16" height="8" fill="#FF6B5B"/><rect x="88" y="104" width="8" height="8" fill="#24243A"/><rect x="16" y="112" width="8" height="8" fill="#24243A"/><rect x="24" y="112" width="32" height="8" fill="#FF6B5B"/><rect x="56" y="112" width="8" height="8" fill="#FFFFFF"/><rect x="64" y="112" width="32" height="8" fill="#FF6B5B"/><rect x="96" y="112" width="8" height="8" fill="#24243A"/><rect x="16" y="120" width="8" height="8" fill="#24243A"/><rect x="24" y="120" width="72" height="8" fill="#FF6B5B"/><rect x="96" y="120" width="8" height="8" fill="#24243A"/><rect x="16" y="128" width="8" height="8" fill="#24243A"/><rect x="24" y="128" width="72" height="8" fill="#FF6B5B"/><rect x="96" y="128" width="8" height="8" fill="#24243A"/><rect x="16" y="136" width="8" height="8" fill="#24243A"/><rect x="24" y="136" width="72" height="8" fill="#FF6B5B"/><rect x="96" y="136" width="8" height="8" fill="#24243A"/><rect x="8" y="144" width="8" height="8" fill="#24243A"/><rect x="16" y="144" width="88" height="8" fill="#FF6B5B"/><rect x="104" y="144" width="8" height="8" fill="#24243A"/><rect x="8" y="152" width="8" height="8" fill="#24243A"/><rect x="16" y="152" width="88" height="8" fill="#D9463A"/><rect x="104" y="152" width="8" height="8" fill="#24243A"/><rect x="8" y="160" width="104" height="8" fill="#24243A"/><g class="a sweat"><rect x="112" y="24" width="8" height="8" fill="#7CC8FF"/><rect x="104" y="32" width="24" height="8" fill="#7CC8FF"/><rect x="112" y="40" width="8" height="8" fill="#7CC8FF"/></g></g></g><g class="hap"><g shape-rendering="crispEdges"><rect x="32" y="168" width="8" height="8" fill="#24243A"/><rect x="40" y="168" width="8" height="8" fill="#FFD9B8"/><rect x="48" y="168" width="8" height="8" fill="#24243A"/><rect x="64" y="168" width="8" height="8" fill="#24243A"/><rect x="72" y="168" width="8" height="8" fill="#FFD9B8"/><rect x="80" y="168" width="8" height="8" fill="#24243A"/><rect x="32" y="176" width="8" height="8" fill="#24243A"/><rect x="40" y="176" width="8" height="8" fill="#FFD9B8"/><rect x="48" y="176" width="8" height="8" fill="#24243A"/><rect x="64" y="176" width="8" height="8" fill="#24243A"/><rect x="72" y="176" width="8" height="8" fill="#FFD9B8"/><rect x="80" y="176" width="8" height="8" fill="#24243A"/><rect x="32" y="184" width="24" height="8" fill="#24243A"/><rect x="64" y="184" width="24" height="8" fill="#24243A"/><rect x="24" y="192" width="32" height="8" fill="#24243A"/><rect x="64" y="192" width="32" height="8" fill="#24243A"/><rect x="136" y="72" width="8" height="8" fill="#24243A"/><rect x="128" y="80" width="8" height="8" fill="#24243A"/><rect x="136" y="80" width="8" height="8" fill="#FFD9B8"/><rect x="144" y="80" width="8" height="8" fill="#24243A"/><rect x="120" y="88" width="8" height="8" fill="#24243A"/><rect x="128" y="88" width="8" height="8" fill="#FFD9B8"/><rect x="136" y="88" width="8" height="8" fill="#24243A"/><rect x="112" y="96" width="8" height="8" fill="#24243A"/><rect x="120" y="96" width="8" height="8" fill="#FFD9B8"/><rect x="128" y="96" width="8" height="8" fill="#24243A"/><rect x="8" y="104" width="8" height="8" fill="#24243A"/><rect x="104" y="104" width="8" height="8" fill="#24243A"/><rect x="112" y="104" width="8" height="8" fill="#FFD9B8"/><rect x="120" y="104" width="8" height="8" fill="#24243A"/><rect x="0" y="112" width="8" height="8" fill="#24243A"/><rect x="8" y="112" width="8" height="8" fill="#FFD9B8"/><rect x="16" y="112" width="8" height="8" fill="#24243A"/><rect x="96" y="112" width="8" height="8" fill="#24243A"/><rect x="104" y="112" width="8" height="8" fill="#FFD9B8"/><rect x="112" y="112" width="8" height="8" fill="#24243A"/><rect x="0" y="120" width="8" height="8" fill="#24243A"/><rect x="8" y="120" width="8" height="8" fill="#FFD9B8"/><rect x="16" y="120" width="8" height="8" fill="#24243A"/><rect x="104" y="120" width="8" height="8" fill="#24243A"/><rect x="0" y="128" width="8" height="8" fill="#24243A"/><rect x="8" y="128" width="8" height="8" fill="#FFD9B8"/><rect x="16" y="128" width="8" height="8" fill="#24243A"/><rect x="0" y="136" width="8" height="8" fill="#24243A"/><rect x="8" y="136" width="8" height="8" fill="#FFD9B8"/><rect x="16" y="136" width="8" height="8" fill="#24243A"/><rect x="0" y="144" width="8" height="8" fill="#24243A"/><rect x="8" y="144" width="8" height="8" fill="#FFD9B8"/><rect x="16" y="144" width="8" height="8" fill="#24243A"/><rect x="8" y="152" width="8" height="8" fill="#24243A"/><rect x="48" y="0" width="24" height="8" fill="#24243A"/><rect x="40" y="8" width="8" height="8" fill="#24243A"/><rect x="48" y="8" width="24" height="8" fill="#3B2C28"/><rect x="72" y="8" width="8" height="8" fill="#24243A"/><rect x="32" y="16" width="16" height="8" fill="#24243A"/><rect x="48" y="16" width="24" height="8" fill="#3B2C28"/><rect x="72" y="16" width="16" height="8" fill="#24243A"/><rect x="24" y="24" width="8" height="8" fill="#24243A"/><rect x="32" y="24" width="56" height="8" fill="#3B2C28"/><rect x="88" y="24" width="8" height="8" fill="#24243A"/><rect x="16" y="32" width="8" height="8" fill="#24243A"/><rect x="24" y="32" width="72" height="8" fill="#3B2C28"/><rect x="96" y="32" width="8" height="8" fill="#24243A"/><rect x="16" y="40" width="8" height="8" fill="#24243A"/><rect x="24" y="40" width="24" height="8" fill="#3B2C28"/><rect x="48" y="40" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="40" width="24" height="8" fill="#3B2C28"/><rect x="96" y="40" width="8" height="8" fill="#24243A"/><rect x="16" y="48" width="8" height="8" fill="#24243A"/><rect x="24" y="48" width="8" height="8" fill="#3B2C28"/><rect x="32" y="48" width="56" height="8" fill="#FFD9B8"/><rect x="88" y="48" width="8" height="8" fill="#3B2C28"/><rect x="96" y="48" width="8" height="8" fill="#24243A"/><rect x="16" y="56" width="8" height="8" fill="#24243A"/><rect x="24" y="56" width="8" height="8" fill="#3B2C28"/><rect x="32" y="56" width="8" height="8" fill="#FFFFFF"/><rect x="40" y="56" width="8" height="8" fill="#24243A"/><rect x="48" y="56" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="56" width="8" height="8" fill="#FFFFFF"/><rect x="80" y="56" width="8" height="8" fill="#24243A"/><rect x="88" y="56" width="8" height="8" fill="#3B2C28"/><rect x="96" y="56" width="8" height="8" fill="#24243A"/><rect x="16" y="64" width="8" height="8" fill="#24243A"/><rect x="24" y="64" width="8" height="8" fill="#3B2C28"/><rect x="32" y="64" width="16" height="8" fill="#24243A"/><rect x="48" y="64" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="64" width="16" height="8" fill="#24243A"/><rect x="88" y="64" width="8" height="8" fill="#3B2C28"/><rect x="96" y="64" width="8" height="8" fill="#24243A"/><rect x="16" y="72" width="8" height="8" fill="#24243A"/><rect x="24" y="72" width="16" height="8" fill="#FF9AA8"/><rect x="40" y="72" width="8" height="8" fill="#FFD9B8"/><rect x="48" y="72" width="24" height="8" fill="#C2394B"/><rect x="72" y="72" width="8" height="8" fill="#FFD9B8"/><rect x="80" y="72" width="16" height="8" fill="#FF9AA8"/><rect x="96" y="72" width="8" height="8" fill="#24243A"/><rect x="16" y="80" width="8" height="8" fill="#24243A"/><rect x="24" y="80" width="32" height="8" fill="#FFD9B8"/><rect x="56" y="80" width="8" height="8" fill="#C2394B"/><rect x="64" y="80" width="32" height="8" fill="#FFD9B8"/><rect x="96" y="80" width="8" height="8" fill="#24243A"/><rect x="24" y="88" width="8" height="8" fill="#24243A"/><rect x="32" y="88" width="56" height="8" fill="#FFD9B8"/><rect x="88" y="88" width="8" height="8" fill="#24243A"/><rect x="32" y="96" width="16" height="8" fill="#24243A"/><rect x="48" y="96" width="24" height="8" fill="#FFD9B8"/><rect x="72" y="96" width="16" height="8" fill="#24243A"/><rect x="24" y="104" width="8" height="8" fill="#24243A"/><rect x="32" y="104" width="16" height="8" fill="#FF6B5B"/><rect x="48" y="104" width="24" height="8" fill="#FFFFFF"/><rect x="72" y="104" width="16" height="8" fill="#FF6B5B"/><rect x="88" y="104" width="8" height="8" fill="#24243A"/><rect x="16" y="112" width="8" height="8" fill="#24243A"/><rect x="24" y="112" width="32" height="8" fill="#FF6B5B"/><rect x="56" y="112" width="8" height="8" fill="#FFFFFF"/><rect x="64" y="112" width="32" height="8" fill="#FF6B5B"/><rect x="96" y="112" width="8" height="8" fill="#24243A"/><rect x="16" y="120" width="8" height="8" fill="#24243A"/><rect x="24" y="120" width="72" height="8" fill="#FF6B5B"/><rect x="96" y="120" width="8" height="8" fill="#24243A"/><rect x="16" y="128" width="8" height="8" fill="#24243A"/><rect x="24" y="128" width="72" height="8" fill="#FF6B5B"/><rect x="96" y="128" width="8" height="8" fill="#24243A"/><rect x="16" y="136" width="8" height="8" fill="#24243A"/><rect x="24" y="136" width="72" height="8" fill="#FF6B5B"/><rect x="96" y="136" width="8" height="8" fill="#24243A"/><rect x="8" y="144" width="8" height="8" fill="#24243A"/><rect x="16" y="144" width="88" height="8" fill="#FF6B5B"/><rect x="104" y="144" width="8" height="8" fill="#24243A"/><rect x="8" y="152" width="8" height="8" fill="#24243A"/><rect x="16" y="152" width="88" height="8" fill="#D9463A"/><rect x="104" y="152" width="8" height="8" fill="#24243A"/><rect x="8" y="160" width="104" height="8" fill="#24243A"/></g></g></g>
+<g class="rlab" transform="translate(470 430)"><rect x="-56" y="-20" width="112" height="40" rx="20"/><text y="8" id="sd2R">R 惡性循環</text></g>
+<g class="nd" style="--i:0" transform="translate(470.0 110.0)">
+<circle r="56" class="sh" cx="5" cy="5"/><circle r="56" class="bg"/><text class="em" y="17" data-a="🚨" data-b="🚨">🚨</text>
+<text class="lb" x="0" y="-108" text-anchor="middle">學生事件</text>
+<g class="st" transform="translate(0 -78)"><rect x="-52" y="-16" width="104" height="32" rx="16"/><text y="7" data-a="越來越多" data-b="慢慢變少">越來越多</text></g>
+</g>
+<g class="nd" style="--i:1" transform="translate(679.2 262.0)">
+<circle r="56" class="sh" cx="5" cy="5"/><circle r="56" class="bg"/><text class="em" y="17" data-a="😩" data-b="😌">😩</text>
+<text class="lb" x="76" y="-6" text-anchor="start">老師工作量</text>
+<g class="st" transform="translate(128 30)"><rect x="-52" y="-16" width="104" height="32" rx="16"/><text y="7" data-a="越來越重" data-b="變輕鬆了">越來越重</text></g>
+</g>
+<g class="nd" style="--i:2" transform="translate(599.3 508.0)">
+<circle r="56" class="sh" cx="5" cy="5"/><circle r="56" class="bg"/><text class="em" y="17" data-a="📝" data-b="📝">📝</text>
+<text class="lb" x="0" y="90" text-anchor="middle">紀錄完整度</text>
+<g class="st" transform="translate(0 122)"><rect x="-52" y="-16" width="104" height="32" rx="16"/><text y="7" data-a="越寫越少" data-b="記得完整">越寫越少</text></g>
+</g>
+<g class="nd" style="--i:3" transform="translate(340.7 508.0)">
+<circle r="56" class="sh" cx="5" cy="5"/><circle r="56" class="bg"/><text class="em" y="17" data-a="🔍" data-b="🔍">🔍</text>
+<text class="lb" x="0" y="90" text-anchor="middle">看出行為規律</text>
+<g class="st" transform="translate(0 122)"><rect x="-52" y="-16" width="104" height="32" rx="16"/><text y="7" data-a="看不出來" data-b="看得出來">看不出來</text></g>
+</g>
+<g class="nd" style="--i:4" transform="translate(260.8 262.0)">
+<circle r="56" class="sh" cx="5" cy="5"/><circle r="56" class="bg"/><text class="em" y="17" data-a="🛡️" data-b="🛡️">🛡️</text>
+<text class="lb" x="-76" y="-6" text-anchor="end">提早預防</text>
+<g class="st" transform="translate(-128 30)"><rect x="-52" y="-16" width="104" height="32" rx="16"/><text y="7" data-a="來不及" data-b="來得及">來不及</text></g>
+</g>
+<g class="ai" style="--i:0">
+<path class="aiar" d="M853.5 133.1 L737.1 219.2" marker-end="url(#sd2m-p)"/>
+<g transform="translate(781.4 186.5)"><circle r="19" class="pc"/><text y="8" class="pt">−</text></g>
+<g transform="translate(905 95)"><circle r="56" class="sh" cx="5" cy="5"/><circle r="56" class="bg ai"/><text class="em" y="17">🤖</text><text class="lb" y="88" text-anchor="middle">AI 整理紀錄</text><text class="sub" y="114">Skill 1・2・3</text></g>
+</g>
+<g class="ai" style="--i:1">
+<path class="aiar" d="M168.9 516.7 L268.8 511.6" marker-end="url(#sd2m-p)"/>
+<g transform="translate(230.8 513.6)"><circle r="19" class="pc"/><text y="8" class="pt">+</text></g>
+<g transform="translate(105 520)"><circle r="56" class="sh" cx="5" cy="5"/><circle r="56" class="bg ai"/><text class="em" y="17">📊</text><text class="lb" y="88" text-anchor="middle">AI 班級分析</text><text class="sub" y="114">Skill 5</text></g>
+</g>
+</svg></div>
+  <div class="sd2side">
+    <button class="sd2st p on" style="--d:3" data-ph="1"><span class="n r">1</span><b>惡性循環</b><small>老師越忙，紀錄越少，問題越多</small></button>
+    <button class="sd2st p" style="--d:4" data-ph="2"><span class="n p">2</span><b>AI 加進來</b><small>幫老師整理紀錄、分析數據</small></button>
+    <button class="sd2st p" style="--d:5" data-ph="3"><span class="n g">3</span><b>良性循環</b><small>老師變輕鬆，問題變少</small></button>
+    <div class="sd2leg p" style="--d:6"><span><i>+</i>一起變多</span><span><i>−</i>一個多、一個少</span><em>🎨 本圖以 SVG 繪製</em></div>
+  </div>
 </section>
 
 <!-- ========== 4 理念＋流程 ========== -->
-<section class="slide" id="s-flow" data-ch="2" data-t="理念與流程">
-  <span class="tag p ptag"><b class="cn c2">❷</b>我們的系統怎麼運作</span>
-  <h2 class="p" style="--d:1"><span class="hl" style="--c:#E5DCFF">AI 負責整理</span>，<span class="hl" style="--c:#FFE08A">老師負責判斷</span></h2>
-  <div class="flow" id="flow">
-    <div class="track"><i class="runner"></i></div>
-    <div class="fs p" style="--d:2;--c:#FFE08A"><div class="ic">🎤</div><b>老師說一句</b><span>說話・打字・拍照</span><em class="who t">老師</em></div>
-    <div class="fs p" style="--d:3;--c:#FFD6D0"><div class="ic">🙈</div><b>名字藏起來</b><span>換成「同學」</span><em class="who s">系統</em></div>
-    <div class="fs p" style="--d:4;--c:#E5DCFF"><div class="ic">✨</div><b>AI 整理</b><span>分類＋寫成正式紀錄</span><em class="who a">AI</em></div>
-    <div class="fs p" style="--d:5;--c:#FFE08A"><div class="ic">✅</div><b>老師確認</b><span>不對就改，確認才存</span><em class="who t">老師</em></div>
-    <div class="fs p" style="--d:6;--c:#C9F2E1"><div class="ic">📊</div><b>存檔＋分析</b><span>統計・報告・家長訊息</span><em class="who s">系統</em></div>
+<section class="slide" id="s-flow" data-ch="2" data-t="多模態介面與流程">
+  <span class="tag p ptag"><b class="cn c2">❷</b>多模態介面：圖片、語音、文字、點選都能輸入</span>
+  <h2 class="p" style="--d:1">四種方式記下來，<span class="hl" style="--c:#E5DCFF">AI 幫忙整理</span></h2>
+  <div class="mmshot p" style="--d:2"><div class="bar"><i></i><i></i><i></i><span>實際系統畫面・快速記錄</span></div><img src="img/app-quick.png" alt="系統快速記錄畫面：選學生、事件類型、拍照、說話、打字"></div>
+  <svg class="mmlines p" style="--d:4" viewBox="0 0 1600 900">
+    <path d="M688 300 L227 311"/><path d="M688 438 L209 628"/><path d="M688 576 L452 628"/><path d="M688 714 L328 673"/>
+    <circle cx="227" cy="311" r="14"/><circle cx="209" cy="628" r="14"/><circle cx="452" cy="628" r="14"/><circle cx="328" cy="673" r="14"/>
+  </svg>
+  <div class="mmin">
+    <div class="mi p" style="--d:3;--c:#FFE08A"><span class="e">👆</span><span><b>點選</b><small>點座號、類型，10 秒一筆</small></span></div>
+    <div class="mi p" style="--d:4;--c:#BDE3FF"><span class="e">📷</span><span><b>圖片</b><small>拍聯絡簿，AI 讀出內容</small></span></div>
+    <div class="mi p" style="--d:5;--c:#FFC2BA"><span class="e">🎤</span><span><b>語音</b><small>用說的，自動變成文字</small></span></div>
+    <div class="mi p" style="--d:6;--c:#9FE6C8"><span class="e">⌨️</span><span><b>文字</b><small>隨手打字，不用管格式</small></span></div>
   </div>
-  <div class="lock p" style="--d:7"><span class="lk">🔒</span><b>每位老師的資料，存在<span class="hl" style="--c:#C9F2E1">自己的 Google 雲端</span></b><span class="sm">別人看不到・開發小組也看不到</span></div>
-  <div class="legend p" style="--d:8"><span><i class="who t">老師</i> 做決定</span><span><i class="who a">AI</i> 只給建議</span><span><i class="who s">系統</i> 保護個資</span><button class="btn" id="mechBtn" style="margin-left:auto">看完整機制圖 🔍</button></div>
+  <div class="mmflow p" style="--d:7">
+    <div class="mt">送出之後</div>
+    <div class="ms"><span class="e">🙈</span><span><b>名字換成「同學」</b><small>學生姓名不會送給 AI</small></span><em class="who s">系統</em></div>
+    <div class="mar">↓</div>
+    <div class="ms"><span class="e">✨</span><span><b>AI 分類＋寫成紀錄</b><small>節次、類型、正式文字</small></span><em class="who a">AI</em></div>
+    <div class="mar">↓</div>
+    <div class="ms"><span class="e">✅</span><span><b>老師確認才存檔</b><small>不對就改，老師做決定</small></span><em class="who t">老師</em></div>
+    <div class="mar">↓</div>
+    <div class="ms"><span class="e">🔒</span><span><b>存在自己的 Google 雲端</b><small>別人看不到</small></span><em class="who s">系統</em></div>
+    <button class="btn" id="mechBtn">🔍 完整機制圖（SVG 繪製）</button>
+  </div>
 </section>
 
 <!-- ========== 5 互動示範 ========== -->
-<section class="slide" id="s-sim" data-ch="2" data-t="AI 怎麼整理">
+<section class="slide-off" id="s-sim" data-ch="2" data-t="AI 怎麼整理">
   <span class="tag p ptag"><b class="cn c2">❷</b>舉個例子：老師說一句話，AI 變成正式紀錄</span>
   <div class="chips p" style="--d:1"><span>換一句：</span><button class="sample on" data-i="0">上課講話</button><button class="sample" data-i="1">同學衝突</button><button class="sample" data-i="2">沒交作業</button><button class="btn y" id="runBtn">↻ 再跑一次</button></div>
   <div class="say p" style="--d:2"><svg viewBox="0 0 136 210" id="simT"></svg><div class="sbub" id="simRaw"></div></div>
@@ -559,7 +710,7 @@ body.modal #road{opacity:0;pointer-events:none}
 </section>
 
 <!-- ========== 9 Demo ========== -->
-<section class="slide" id="s-demo" data-ch="2" data-t="Live Demo">
+<section class="slide-off" id="s-demo" data-ch="2" data-t="Live Demo">
   <div class="demo">
     <div>
       <span class="tag p ptag"><b class="cn c2">❷</b>不是示意，是真的系統：現場試用</span>
@@ -581,29 +732,12 @@ body.modal #road{opacity:0;pointer-events:none}
   <h2 class="p" style="--d:1">一人負責一個 <span class="hl" style="--c:#E5DCFF">AI 技能</span></h2>
   <div class="skrow p" style="--d:2"><span class="rl">記錄當下</span><div class="sks" id="skA"></div></div>
   <div class="skrow p" style="--d:3"><span class="rl">事後產出</span><div class="sks" id="skB"></div></div>
-  <p class="hint p" style="--d:4">👆 點卡片，看 AI 實際收到的提示詞</p>
+  <div class="tech p" style="--d:4"><span class="tl">使用技術</span><span>🌐 網頁 HTML＋JavaScript</span><span>🤖 Gemini API</span><span>📊 Google 試算表＋Apps Script</span><span>🎨 SVG 繪圖</span><span>🐙 GitHub</span><span class="tip">👆 點卡片看 AI 指令</span></div>
   <script type="application/json" id="skPrompts">{"event-polish": "請把下面這段國小教師的學生行為事件描述，潤飾成正式、簡潔的紀錄文字（以「該生」開頭、1～3 句）。{{RULES}}只輸出潤飾後的文字。\n原文：「{{TEXT}}」", "photo-reading": "老師另外附了一張照片（可能是手寫便條、聯絡簿或現場照片）。請讀出照片中與事件有關的文字（時間、節次、經過、處理方式），和老師的描述合併判斷；兩者不一致時以老師的描述為準。照片中若出現姓名、臉部或其他可辨識個人的特徵，一律不要寫進結果。", "event-classify": "你是協助國小教師整理學生行為事件紀錄的助手。老師用口語快速記下一件事，請整理成 JSON。{{RULES}}{{KNOWN}}{{PHOTO}}\n欄位：period（只能是 {{PERIODS}} 之一；老師說的是時段而不是節次時，填最接近的一個，例如早上到校、晚進教室填早自習，中午填午休；完全沒提到才填 null）；type（只能是 {{TYPES}} 之一）；action（只能是 {{ACTIONS}} 之一，沒提到填 null）；notifyParent（有提到通知或聯絡家長填 true，否則 false）；note（把事件改寫成正式紀錄文字：以「該生」開頭、1～3 句、包含經過與處理；只寫原文有的事，不要自己補細節，也不要加上「不禮貌行為」這類評價；原文有「又、再次、一直」等表示重複或持續的字，要保留這個意思）。\n只輸出 JSON。\n老師的描述：「{{TEXT}}」", "counseling-report": "你是協助國小導師撰寫學生輔導紀錄的助手。根據以下事件紀錄，撰寫「教師觀察與後續追蹤」段落，分成兩小段：（一）教師觀察：客觀歸納事件的模式（例如常發生的時段、類型、頻率變化），2～4 句；（二）後續輔導建議：2～3 點具體、可執行的做法，用「1. 2. 3.」列出。{{RULES}}不要使用標題符號或 Markdown，只輸出這兩小段文字。\n事件紀錄：\n{{FACTS}}", "class-insight": "你是協助國小導師做班級經營的助手。以下是全班學生行為事件紀錄的統計數據。請參考正向行為支持（PBIS）三級預防的觀念，撰寫兩小段：（一）數據觀察：指出最值得老師注意的 2～3 個模式（例如集中的時段、事件類型、近期變化），3～4 句；（二）班級經營建議：2～3 點具體、可在班上執行的預防或調整做法，用「1. 2. 3.」列出，先寫全班層級的做法，再寫個別學生。{{RULES}}這段是全班摘要，提到個別學生時用座號（例如「3 號」）代替「該生」，不寫姓名。數字只能引用下面提供的數據，不可自行計算比例或推測原因。紀錄總數少於 20 筆時，要說明資料還少、只能當作初步觀察，不使用「高度集中」「明顯增加」等強烈字眼；前 7 天是 0 筆時，可能只是還沒開始記錄，不要說成增加。建議要寫具體做法（例如在哪個時段做什麼），不要在建議裡重複列出次數。不要使用標題符號或 Markdown，只輸出這兩小段文字。\n統計數據：\n{{STATS}}", "parent-message": "你是協助國小導師與家長溝通的助手。根據以下一筆學生行為事件，撰寫一則給家長的聯絡訊息草稿（可用於聯絡簿或 LINE），3～5 句：先問候家長，客觀說明事件經過與老師的處理，提出一件希望家長在家配合的具體事情（以正向鼓勵為主），最後表達願意和家長一起關心孩子。{{RULES}}這則訊息是寫給家長的，學生改稱「孩子」，不寫姓名；語氣溫和、不指責，不使用「屢勸不聽」等負面字眼。只輸出訊息內容。\n事件：{{EVENT}}"}</script>
   <div id="drawer"><div class="mask"></div><div class="panel"><button class="btn x" id="drawerX">✕</button><div id="drawerBody"></div></div></div>
 </section>
 
 <!-- ========== 8 與 AI 協作開發 ========== -->
-<section class="slide" id="s-dev" data-ch="2" data-t="與 AI 協作開發">
-  <span class="tag p ptag"><b class="cn c2">❷</b>我們怎麼做出來的：組員 + AI 一起寫</span>
-  <h2 class="p" style="--d:1">我們怎麼和 AI <span class="hl" style="--c:#C9F2E1">一起做出這個系統？</span></h2>
-  <div class="cyc">
-    <div class="cy p" style="--d:2;--c:#FFE08A"><span class="ce">🧑‍🏫</span><b>我們說需求</b><small>「說一句話就能記錄」</small></div><i class="ca p" style="--d:2">→</i>
-    <div class="cy p" style="--d:3;--c:#E5DCFF"><span class="ce">🤖</span><b>AI 寫程式</b><small>寫出功能和提示詞</small></div><i class="ca p" style="--d:3">→</i>
-    <div class="cy p" style="--d:4;--c:#FFD6D0"><span class="ce">🔍</span><b>我們實際測試</b><small>用假事件一句一句試</small></div><i class="ca p" style="--d:4">→</i>
-    <div class="cy p" style="--d:5;--c:#C9F2E1"><span class="ce">🔧</span><b>有錯就改</b><small>告訴 AI 哪裡不對</small></div>
-    <div class="loop p" style="--d:6">↺ 這樣來回修改 <b data-count="83">0</b> 次，系統才完成</div>
-  </div>
-  <div class="ex p" style="--d:7">
-    <div class="exh"><b>舉例：AI 寫錯，被我們抓到</b><span id="bugNo">1 / 3</span><button class="btn" id="bugPrev">‹</button><button class="btn y" id="bugNext">下一個 ›</button></div>
-    <div class="exb" id="bugPanels"></div>
-  </div>
-</section>
-
-<!-- ========== 7 理論 ========== -->
 <section class="slide" id="s-theory" data-ch="3" data-t="理論依據">
   <span class="tag p ptag"><b class="cn c3">❸</b>研究文獻：為什麼要這樣設計？</span>
   <h2 class="p" style="--d:1">每個設計，都有<span class="hl" style="--c:#F3D9B8">理論撐腰</span></h2>
@@ -612,6 +746,24 @@ body.modal #road{opacity:0;pointer-events:none}
   <div class="refpop box" id="refPop">陳文正（2026）。偏鄉國民小學校園數據治理的挑戰與建議：以校園治理實務為例。<i>臺灣教育評論月刊，15</i>（4），32–39。<br>謝宜秦（2025）。國小學生輔導管教問題之分析與建議：以正向行為支持為基礎。<i>臺灣教育評論月刊，14</i>（11），176–183。<br>Ben yahia, A., et al. (2026). Speaking to machines. <i>Array, 32</i>, 101321.<br>Idaho SESTA. (2022). <i>Conducting a functional behavior assessment: A technical handbook</i>.<br>Stinar, F., Xiong, Z., &amp; Bosch, N. (2024). <i>Journal of Educational Data Mining, 16</i>(1), 61–83.</div>
 </section>
 
+<section class="slide" id="s-dev" data-ch="3" data-t="與 AI 協作開發">
+  <span class="tag p ptag"><b class="cn c3">❸</b>我們怎麼做出來的：組員 + AI 一起寫</span>
+  <h2 class="p" style="--d:1">我們怎麼和 AI <span class="hl" style="--c:#C9F2E1">一起做出這個系統？</span></h2>
+  <div class="cyc">
+    <div class="cy p" style="--d:2;--c:#FFE08A"><span class="ce">🧑‍🏫</span><b>我們說需求</b><small>「說一句話就能記錄」</small></div><i class="ca p" style="--d:2">→</i>
+    <div class="cy p" style="--d:3;--c:#E5DCFF"><span class="ce">🤖</span><b>AI 寫程式</b><small>寫出功能和提示詞</small></div><i class="ca p" style="--d:3">→</i>
+    <div class="cy p" style="--d:4;--c:#FFD6D0"><span class="ce">🔍</span><b>我們實際測試</b><small>用假事件一句一句試</small></div><i class="ca p" style="--d:4">→</i>
+    <div class="cy p" style="--d:5;--c:#C9F2E1"><span class="ce">🔧</span><b>有錯就改</b><small>告訴 AI 哪裡不對</small></div>
+    <div class="loop p" style="--d:6">↺ 這樣來回修改 <b data-count="80">0</b> 多次，系統才完成</div>
+  </div>
+  <div class="ex p" style="--d:7">
+    <div class="exh"><b>舉例：AI 寫錯，被我們抓到</b><span id="bugNo">1 / 3</span><button class="btn" id="bugPrev">‹</button><button class="btn y" id="bugNext">下一個 ›</button></div>
+    <div class="exb" id="bugPanels"></div>
+  </div>
+</section>
+
+<!-- ========== 7 理論 ========== -->
+
 
 
 <!-- ========== 10 假設 ========== -->
@@ -619,12 +771,12 @@ body.modal #road{opacity:0;pointer-events:none}
   <span class="tag p ptag"><b class="cn c4">❹</b>下一步：怎麼證明它真的有用？</span>
   <h2 class="p" style="--d:1">4 個假設，<span class="hl" style="--c:#DCEBFF">請老師試用來驗證</span></h2>
   <div class="hyp">
-    <div class="hy box wob p" style="--d:2;--c:#C9F2E1"><span class="h">H1</span><div class="em">⏱️</div><h3>更省時</h3><div class="q">比較寫紀錄的分鐘數</div></div>
+    <div class="hy box wob p" style="--d:2;--c:#C9F2E1"><span class="h">H1</span><div class="em">⏱️</div><h3>更省時</h3><div class="q">寫紀錄更快、更輕鬆</div></div>
     <div class="hy box wob p" style="--d:3;--c:#FFF1C9"><span class="h">H2</span><div class="em">🎯</div><h3>AI 寫得對</h3><div class="q">老師需要改多少</div></div>
     <div class="hy box wob p" style="--d:4;--c:#F3D9B8"><span class="h">H3</span><div class="em">📚</div><h3>理論有幫助</h3><div class="q">建議清楚、做得到嗎</div></div>
     <div class="hy box wob p" style="--d:5;--c:#E5DCFF"><span class="h">H4</span><div class="em">💚</div><h3>老師願意用</h3><div class="q">信任度、使用意願</div></div>
   </div>
-  <div class="plan p" style="--d:6"><span>👩‍🏫 10～15 位老師</span><span>📋 用假資料記 3 件事</span><span>📏 量表＋SUS 易用性</span><span class="st">● 規劃中</span></div>
+  <div class="plan p" style="--d:6"><span>👩‍🏫 5～8 位老師</span><span>📋 用假資料記 1～2 件事</span><span>📏 8 題量表</span><span class="st">● 規劃中</span></div>
 </section>
 
 <!-- ========== 11 謝謝 ========== -->
@@ -639,11 +791,11 @@ body.modal #road{opacity:0;pointer-events:none}
       <a class="btn" href="https://github.com/kokokokoko1166/groupproject" target="_blank">GitHub 原始碼 ↗</a>
     </div>
   </div>
-  <div class="team p" style="--d:4;justify-content:center"><span class="stk">柯旻儀</span><span class="stk">王奕婷</span><span class="stk">吳羿潔</span><span class="stk">陳柏帆</span><span class="stk">林姿宇</span></div>
+  <div class="team p" style="--d:4;justify-content:center"><span class="stk">柯旻儀<small class="sid">T11555106</small></span><span class="stk">王奕婷<small class="sid">T11555102</small></span><span class="stk">吳羿潔<small class="sid">T11555105</small></span><span class="stk">陳柏帆<small class="sid">T11555108</small></span><span class="stk">林姿宇<small class="sid">T11555120</small></span></div>
 </section>
 
 <div id="mech"><div class="mask"></div><div class="mpanel"><button class="btn x" id="mechX">✕</button><img src="mechanism.svg" alt="系統完整機制圖"></div></div>
-<div id="road"><span data-c="1">❶ 為什麼做</span><span data-c="2">❷ 做了什麼</span><span data-c="3">❸ 研究根據</span><span data-c="4">❹ 怎麼驗證</span></div>
+<div id="road"><span data-c="1">❶ 為什麼做</span><span data-c="2">❷ 做了什麼</span><span data-c="3">❸ 根據與開發</span><span data-c="4">❹ 怎麼驗證</span></div>
 <div id="bar"><button class="arr" id="prevBtn" aria-label="上一頁">‹</button><div id="dots"></div><span id="count">1 / 11</span><button class="arr" id="nextBtn" aria-label="下一頁">›</button></div>
 <div id="keys"><kbd>←</kbd> <kbd>→</kbd> 換頁　<kbd>F</kbd> 全螢幕</div>
 </div></div>
@@ -701,6 +853,7 @@ body.modal #road{opacity:0;pointer-events:none}
     's-sim': function () { if (!simDone) setTimeout(runSim, 700); },
     's-dev': function () { $$('#s-dev [data-count]').forEach(function (el) { setTimeout(function () { countUp(el, +el.dataset.count, 1400); }, 700); }); },
     's-demo': function () { const f = $('#demoFrame'); if (f.src === 'about:blank' || !f.src || f.getAttribute('src') === 'about:blank') f.src = f.dataset.src; },
+    's-sd': function () { if (window.sdEnter) window.sdEnter(); },
     's-end': function () { confetti(); }
   };
 
@@ -969,14 +1122,14 @@ body.modal #road{opacity:0;pointer-events:none}
 
   /* ---------- Skills（簡潔版） ---------- */
   const SK = [
-    { n: 1, dir: 'event-polish', e: '✍️', s: '文字潤飾', t: '事件文字潤飾', who: '吳羿潔', c: '#9FE6C8', when: '記錄當下', d: '把口語、語音轉成正式紀錄文字，以「該生」開頭、去掉姓名。' },
-    { n: 2, dir: 'photo-reading', e: '📷', s: '照片辨識', t: '照片／手寫便條辨識', who: '陳柏帆', c: '#BDE3FF', when: '記錄當下', d: '拍下手寫便條或聯絡簿，AI 讀出內容並填入欄位。' },
-    { n: 3, dir: 'event-classify', e: '🏷️', s: '自動分類', t: '事件分類與欄位擷取', who: '柯旻儀', c: '#FFE08A', when: '記錄當下', d: '判斷節次、事件類型、處理方式，自動勾選欄位。' },
-    { n: 4, dir: 'counseling-report', e: '📋', s: '輔導紀錄', t: '輔導紀錄撰寫', who: '王奕婷', c: '#FFC2BA', when: '事後產出', d: '依 ABC 行為分析歸納行為模式，依 PBIS 提出正向建議。' },
-    { n: 5, dir: 'class-insight', e: '📊', s: '班級分析', t: '班級行為數據分析', who: '林姿宇', c: '#C9D9FF', when: '事後產出', d: '讀取全班統計，找出時段與類型的規律。' },
-    { n: 6, dir: 'parent-message', e: '💌', s: '家長訊息', t: '家長聯繫訊息撰寫', who: '柯旻儀', c: '#E5DCFF', when: '事後產出', d: '寫出聯絡簿或 LINE 訊息草稿，語氣溫和；老師確認後再傳送。' }
+    { n: 1, l: '把口語變成正式紀錄', dir: 'event-polish', e: '✍️', s: '文字潤飾', t: '事件文字潤飾', who: '吳羿潔', c: '#9FE6C8', when: '記錄當下', d: '把口語、語音轉成正式紀錄文字，以「該生」開頭、去掉姓名。' },
+    { n: 2, l: '讀出便條和聯絡簿', dir: 'photo-reading', e: '📷', s: '照片辨識', t: '照片／手寫便條辨識', who: '陳柏帆', c: '#BDE3FF', when: '記錄當下', d: '拍下手寫便條或聯絡簿，AI 讀出內容並填入欄位。' },
+    { n: 3, l: '自動選節次和類型', dir: 'event-classify', e: '🏷️', s: '自動分類', t: '事件分類與欄位擷取', who: '柯旻儀', c: '#FFE08A', when: '記錄當下', d: '判斷節次、事件類型、處理方式，自動勾選欄位。' },
+    { n: 4, l: '寫出學生輔導紀錄', dir: 'counseling-report', e: '📋', s: '輔導紀錄', t: '輔導紀錄撰寫', who: '王奕婷', c: '#FFC2BA', when: '事後產出', d: '依 ABC 行為分析歸納行為模式，依 PBIS 提出正向建議。' },
+    { n: 5, l: '找出全班的行為規律', dir: 'class-insight', e: '📊', s: '班級分析', t: '班級行為數據分析', who: '林姿宇', c: '#C9D9FF', when: '事後產出', d: '讀取全班統計，找出時段與類型的規律。' },
+    { n: 6, l: '寫給家長的溫和訊息', dir: 'parent-message', e: '💌', s: '家長訊息', t: '家長聯繫訊息撰寫', who: '柯旻儀', c: '#E5DCFF', when: '事後產出', d: '寫出聯絡簿或 LINE 訊息草稿，語氣溫和；老師確認後再傳送。' }
   ];
-  function skCard(s, i) { return '<button class="sk2" style="--c:' + s.c + '" data-i="' + i + '"><span class="e">' + s.e + '</span><span><h3>' + s.s + '</h3><small>' + s.who + '</small></span></button>'; }
+  function skCard(s, i) { return '<button class="sk2" style="--c:' + s.c + '" data-i="' + i + '"><span class="e">' + s.e + '</span><span><h3>' + s.s + '</h3><span class="sl">' + s.l + '</span><small>' + s.who + '</small></span></button>'; }
   $('#skA').innerHTML = SK.slice(0, 3).map(skCard).join('');
   $('#skB').innerHTML = SK.slice(3).map(function (s, i) { return skCard(s, i + 3); }).join('');
   const mdCache = {};
@@ -1050,6 +1203,36 @@ body.modal #road{opacity:0;pointer-events:none}
   /* ---------- 開始 ---------- */
   const start = parseInt(location.hash.slice(1), 10);
   go(start >= 1 && start <= slides.length ? start - 1 : 0);
+})();
+</script>
+<script>
+(function () {
+  var sec = document.getElementById('s-sd'); if (!sec) return;
+  var timers = [];
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function arcs() { return [].slice.call(sec.querySelectorAll('.sd2 .arc')); }
+  function mark(c) { arcs().forEach(function (p) { p.setAttribute('marker-end', 'url(#sd2m-' + c + ')'); }); }
+  function state(w) { sec.querySelectorAll('.sd2 .st text, .sd2 .em[data-a]').forEach(function (t) { t.textContent = t.dataset[w]; }); }
+  function phase(n) {
+    clear();
+    sec.querySelectorAll('.sd2st').forEach(function (b) { b.classList.toggle('on', +b.dataset.ph === n); });
+    var R = document.getElementById('sd2R');
+    if (n === 1) {
+      sec.classList.remove('ph2', 'ph3'); sec.classList.add('ph1'); mark('r'); state('a'); R.textContent = 'R 惡性循環';
+      arcs().forEach(function (p, i) {
+        var L = p.getTotalLength(); p.style.transition = 'none'; p.style.strokeDasharray = L + ' ' + L; p.style.strokeDashoffset = L;
+        p.setAttribute('marker-end', 'none'); p.getBoundingClientRect();
+        timers.push(setTimeout(function () { p.style.transition = 'stroke-dashoffset .4s ease-out, stroke .6s'; p.style.strokeDashoffset = 0; }, 700 + i * 400));
+        timers.push(setTimeout(function () { p.setAttribute('marker-end', 'url(#sd2m-r)'); }, 1100 + i * 400));
+      });
+    } else {
+      arcs().forEach(function (p) { p.style.transition = 'stroke .6s'; p.style.strokeDashoffset = 0; });
+      if (n === 2) { sec.classList.remove('ph3'); sec.classList.add('ph1', 'ph2'); mark('r'); state('a'); R.textContent = 'R 惡性循環'; }
+      else { sec.classList.add('ph1', 'ph2', 'ph3'); mark('g'); R.textContent = 'R 良性循環'; timers.push(setTimeout(function () { state('b'); }, 250)); }
+    }
+  }
+  sec.querySelectorAll('.sd2st').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); phase(+b.dataset.ph); }); });
+  window.sdEnter = function () { phase(1); };
 })();
 </script>
 </body>
