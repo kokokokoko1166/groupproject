@@ -184,14 +184,14 @@
 <img src="skills/counseling-report/1.jpg" width="49%" alt="Skill 4 實測：兩週紀錄的教師觀察與建議"> <img src="skills/counseling-report/2.jpg" width="49%" alt="Skill 4 實測：只有 1 筆紀錄時不過度推測">
 
 ### Skill 5：班級行為數據分析（林姿宇）
-→ [測試結果](skills/class-insight/SKILL.md)
+新增 5 筆第五節講話後，AI 有提到近 7 天的變化。用試算表中只有 8 筆的紀錄測試時，格式、數字、座號都正確，但會把結論講得太大（只有 8 筆就說「高度集中」）、建議中硬套次數；已修改提示詞，資料少於 20 筆時改為說明「只是初步觀察」。→ [測試結果](skills/class-insight/SKILL.md)
 
-<!-- TODO：補上 Skill 5 的測試結果與 AI 結果截圖 -->
+<img src="skills/class-insight/1.png" width="600" alt="Skill 5 實測：8 筆紀錄時的班級觀察摘要（修改提示詞前）">
 
 ### Skill 6：家長聯繫訊息撰寫（柯旻儀）
-→ [測試結果](skills/parent-message/SKILL.md)
+測試「長期未交作業」與「早上遲到、趴著睡、叫了沒回應」兩筆紀錄，AI 都依「問候 → 事件與處理 → 請家長配合 → 共同關心」寫出 4 句訊息，學生改稱「孩子」、不指責。老師主觀的「最近怪怪的」沒有被寫成對孩子的判斷，而是請家長留意作息與精神狀態。待改進：請家長配合的事情有時較空泛。→ [測試結果](skills/parent-message/SKILL.md)
 
-<!-- TODO：補上 Skill 6 的測試結果與 AI 結果截圖 -->
+<img src="skills/parent-message/1.png" width="600" alt="Skill 6 實測：未交作業與遲到兩筆紀錄的家長訊息草稿（學生姓名為虛構）">
 
 ## 八、隱私原則
 
