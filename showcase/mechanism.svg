@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1330" width="1920" height="1330" font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC','WenQuanYi Zen Hei',sans-serif">
+<title>學生行為事件與輔導紀錄整理｜系統運作機制</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F5EF"/><stop offset="1" stop-color="#EAF1EC"/></linearGradient>
+<radialGradient id="blobA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#BFE3D2" stop-opacity=".55"/><stop offset="1" stop-color="#BFE3D2" stop-opacity="0"/></radialGradient>
+<radialGradient id="blobB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3DDB5" stop-opacity=".5"/><stop offset="1" stop-color="#F3DDB5" stop-opacity="0"/></radialGradient>
+<radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C4861C" stop-opacity="0.55"/><stop offset="1" stop-color="#C4861C" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1E2B26" fill-opacity="0.06"/></pattern>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9AABA3"/></marker>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#2E4A3F" flood-opacity="0.10"/></filter>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+.drift{animation:drift 18s ease-in-out infinite alternate}.d2{animation-duration:24s}
+@keyframes drift{to{transform:translate(80px,40px)}}
+.stage{opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.flow{stroke-dasharray:10 8;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.flow.slow{animation-duration:2.4s}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2s ease-out infinite}
+@keyframes ripple{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.6)}}
+.caret{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.wave{animation:wave 1.4s ease-in-out infinite}.w2{animation-delay:.25s}
+@keyframes wave{0%,100%{opacity:.15}50%{opacity:1}}
+.flash{opacity:0;animation:flash 3s ease-out infinite}@keyframes flash{0%,88%{opacity:0}90%{opacity:.8}100%{opacity:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.spin.rev{animation-direction:reverse;animation-duration:9s}
+.spin.fast{animation-duration:2.2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+.nameA{animation:nameA 4s ease-in-out infinite}.nameB{animation:nameB 4s ease-in-out infinite}
+@keyframes nameA{0%,35%{opacity:1}45%,90%{opacity:0}100%{opacity:1}}
+@keyframes nameB{0%,35%{opacity:0}45%,90%{opacity:1}100%{opacity:0}}
+.strike{stroke-dasharray:60;stroke-dashoffset:60;animation:strike 4s ease-in-out infinite}
+@keyframes strike{0%,8%{stroke-dashoffset:60;opacity:1}30%,38%{stroke-dashoffset:0;opacity:1}44%,100%{stroke-dashoffset:0;opacity:0}}
+.tick{stroke-dasharray:24;stroke-dashoffset:24;animation:tick 6s ease-out infinite backwards}
+.t2{animation-delay:.5s}.t3{animation-delay:1s}
+@keyframes tick{0%,10%{stroke-dashoffset:24}25%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:24}}
+.step{animation:step 12.5s ease-in-out infinite backwards}
+@keyframes step{0%,4%{stroke-opacity:.25;fill-opacity:.0}8%,20%{stroke-opacity:1;fill-opacity:.14}26%,100%{stroke-opacity:.25;fill-opacity:0}}
+.stepdot{animation:stepdot 12.5s ease-in-out infinite backwards;opacity:.25}
+@keyframes stepdot{0%,4%{opacity:.25}8%,20%{opacity:1}26%,100%{opacity:.25}}
+.skill rect{transition:none}
+.blinkwarn{animation:warn 2.6s ease-in-out infinite}@keyframes warn{0%,100%{opacity:.55}50%{opacity:1}}
+.bar{transform-box:fill-box;transform-origin:left;animation:bar 5s ease-in-out infinite backwards}
+@keyframes bar{0%,10%{transform:scaleX(.1)}40%,85%{transform:scaleX(1)}100%{transform:scaleX(.1)}}
+.row{opacity:0;animation:row 5s ease-in-out infinite}
+@keyframes row{0%,30%{opacity:0;transform:translateY(-6px)}40%,85%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+<rect width="1920" height="1330" fill="url(#bg)"/>
+<ellipse class="drift" cx="300" cy="200" rx="520" ry="320" fill="url(#blobA)"/>
+<ellipse class="drift d2" cx="1650" cy="900" rx="560" ry="360" fill="url(#blobB)"/>
+<rect width="1920" height="1330" fill="url(#grid)"/>
+<g class="stage" style="animation-delay:.1s">
+<text x="60" y="72" font-size="40" fill="#1E2B26" font-weight="800" text-anchor="start" >學生行為事件與輔導紀錄整理</text>
+<text x="640" y="72" font-size="40" fill="#2E8B66" font-weight="800" text-anchor="start" >系統運作機制</text>
+<text x="62" y="108" font-size="19" fill="#5A6C65" font-weight="400" text-anchor="start" >當下 10 秒記下事件 → 去識別化 → AI 整理 → 老師確認 → 儲存 → 正式紀錄・統計・家長訊息</text>
+<rect x="1290" y="52" width="93" height="27" rx="13" fill="#2E8B66" fill-opacity="0.16" stroke="#2E8B66" stroke-width="1.2"/>
+<text x="1336.5" y="69" font-size="15" fill="#2E8B66" font-weight="600" text-anchor="middle" >多模態輸入</text>
+<rect x="1393" y="52" width="78" height="27" rx="13" fill="#D65F4E" fill-opacity="0.16" stroke="#D65F4E" stroke-width="1.2"/>
+<text x="1432.0" y="69" font-size="15" fill="#D65F4E" font-weight="600" text-anchor="middle" >去識別化</text>
+<rect x="1481" y="52" width="78" height="27" rx="13" fill="#7458BF" fill-opacity="0.16" stroke="#7458BF" stroke-width="1.2"/>
+<text x="1520.0" y="69" font-size="15" fill="#7458BF" font-weight="600" text-anchor="middle" >人機協作</text>
+<rect x="1569" y="52" width="137" height="27" rx="13" fill="#C4861C" fill-opacity="0.16" stroke="#C4861C" stroke-width="1.2"/>
+<text x="1637.5" y="69" font-size="15" fill="#C4861C" font-weight="600" text-anchor="middle" >ABC・PBIS</text>
+<rect x="1716" y="52" width="108" height="27" rx="13" fill="#3B78C2" fill-opacity="0.16" stroke="#3B78C2" stroke-width="1.2"/>
+<text x="1770.0" y="69" font-size="15" fill="#3B78C2" font-weight="600" text-anchor="middle" >資料導向決策</text>
+</g>
+<g class="stage" style="animation-delay:2.6s">
+<path id="p12" d="M350 470 H380" stroke="#9AABA3" stroke-width="3" fill="none" class="flow" marker-end="url(#arr)"/>
+<path id="p23" d="M710 470 H750" stroke="#9AABA3" stroke-width="3" fill="none" class="flow" marker-end="url(#arr)"/>
+<path id="p34" d="M1220 400 H1255" stroke="#9AABA3" stroke-width="3" fill="none" class="flow" marker-end="url(#arr)"/>
+<path id="p45" d="M1525 400 H1560" stroke="#9AABA3" stroke-width="3" fill="none" class="flow" marker-end="url(#arr)"/>
+<path id="main" d="M350 470 H545 M545 470 H985 M985 400 H1390 M1390 400 H1720" fill="none" stroke="none"/>
+<path id="back" d="M1720 760 V820 H545 V745" stroke="#C4861C" stroke-opacity=".7" stroke-width="2.5" fill="none" class="flow slow" marker-end="url(#arr)"/>
+</g>
+<g class="stage" style="animation-delay:3.2s">
+<circle r="7" fill="#2E8B66" stroke="#FFFFFF" stroke-width="2.5"><animateMotion dur="5s" begin="3.20s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#main"/></animateMotion></circle>
+<circle r="7" fill="#D65F4E" stroke="#FFFFFF" stroke-width="2.5"><animateMotion dur="5s" begin="4.86s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#main"/></animateMotion></circle>
+<circle r="7" fill="#C4861C" stroke="#FFFFFF" stroke-width="2.5"><animateMotion dur="5s" begin="6.52s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#main"/></animateMotion></circle>
+<circle r="6" fill="#C4861C" stroke="#FFFFFF" stroke-width="2.5"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite"><mpath href="#back"/></animateMotion></circle>
+</g>
+<g class="stage" style="animation-delay:0.40s">
+<circle cx="68" cy="154" r="17" fill="#2E8B66"/>
+<text x="68" y="161" font-size="19" fill="#FFFFFF" font-weight="800" text-anchor="middle" >1</text>
+<text x="96" y="162" font-size="23" fill="#1E2B26" font-weight="700" text-anchor="start" >老師輸入</text>
+<text x="350" y="162" font-size="15" fill="#2E8B66" font-weight="600" text-anchor="end" >多模態</text>
+<line x1="50" y1="182" x2="350" y2="182" stroke="#2E8B66" stroke-opacity=".5" stroke-width="2"/>
+</g>
+<g class="stage" style="animation-delay:0.85s">
+<circle cx="398" cy="154" r="17" fill="#D65F4E"/>
+<text x="398" y="161" font-size="19" fill="#FFFFFF" font-weight="800" text-anchor="middle" >2</text>
+<text x="426" y="162" font-size="23" fill="#1E2B26" font-weight="700" text-anchor="start" >送出前處理</text>
+<text x="710" y="162" font-size="15" fill="#D65F4E" font-weight="600" text-anchor="end" >保護個資</text>
+<line x1="380" y1="182" x2="710" y2="182" stroke="#D65F4E" stroke-opacity=".5" stroke-width="2"/>
+</g>
+<g class="stage" style="animation-delay:1.30s">
+<circle cx="768" cy="154" r="17" fill="#C4861C"/>
+<text x="768" y="161" font-size="19" fill="#FFFFFF" font-weight="800" text-anchor="middle" >3</text>
+<text x="796" y="162" font-size="23" fill="#1E2B26" font-weight="700" text-anchor="start" >AI 整理（Google Gemini）</text>
+<text x="1220" y="162" font-size="15" fill="#C4861C" font-weight="600" text-anchor="end" >6 個 Skill</text>
+<line x1="750" y1="182" x2="1220" y2="182" stroke="#C4861C" stroke-opacity=".5" stroke-width="2"/>
+</g>
+<g class="stage" style="animation-delay:1.75s">
+<circle cx="1273" cy="154" r="17" fill="#7458BF"/>
+<text x="1273" y="161" font-size="19" fill="#FFFFFF" font-weight="800" text-anchor="middle" >4</text>
+<text x="1301" y="162" font-size="23" fill="#1E2B26" font-weight="700" text-anchor="start" >老師確認</text>
+<text x="1525" y="162" font-size="15" fill="#7458BF" font-weight="600" text-anchor="end" >人機協作</text>
+<line x1="1255" y1="182" x2="1525" y2="182" stroke="#7458BF" stroke-opacity=".5" stroke-width="2"/>
+</g>
+<g class="stage" style="animation-delay:2.20s">
+<circle cx="1578" cy="154" r="17" fill="#3B78C2"/>
+<text x="1578" y="161" font-size="19" fill="#FFFFFF" font-weight="800" text-anchor="middle" >5</text>
+<text x="1606" y="162" font-size="23" fill="#1E2B26" font-weight="700" text-anchor="start" >儲存與產出</text>
+<line x1="1560" y1="182" x2="1880" y2="182" stroke="#3B78C2" stroke-opacity=".5" stroke-width="2"/>
+</g>
+<g class="stage" style="animation-delay:0.70s">
+<rect class="" x="50" y="205" width="300" height="118" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<circle cx="92" cy="251" r="27" fill="#2E8B66" fill-opacity=".12"/>
+<g stroke="#2E8B66" stroke-width="2.5" fill="none" stroke-linecap="round"><circle cx="92" cy="247" r="6"/><circle class="ripple" cx="92" cy="247" r="12"/><path d="M92 253 v14 M85 261 q7 12 14 0"/></g>
+<text x="134" y="245" font-size="22" fill="#1E2B26" font-weight="700" text-anchor="start" >點選</text>
+<text x="134" y="275" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >座號、事件類型、處理方式</text>
+<text x="134" y="296" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >大按鈕，手機單手操作</text>
+</g>
+<g class="stage" style="animation-delay:0.90s">
+<rect class="" x="50" y="345" width="300" height="118" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<circle cx="92" cy="391" r="27" fill="#2E8B66" fill-opacity=".12"/>
+<g stroke="#2E8B66" stroke-width="2.5" fill="none"><rect x="75" y="380" width="34" height="22" rx="4"/><path d="M82 388h3 M90 388h3 M98 388h3 M83 396h18" stroke-linecap="round"/><rect class="caret" x="103" y="392" width="3" height="8" fill="#2E8B66" stroke="none"/></g>
+<text x="134" y="385" font-size="22" fill="#1E2B26" font-weight="700" text-anchor="start" >打字</text>
+<text x="134" y="415" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >隨手打關鍵字</text>
+<text x="134" y="436" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >不用管格式</text>
+</g>
+<g class="stage" style="animation-delay:1.10s">
+<rect class="" x="50" y="485" width="300" height="118" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<circle cx="92" cy="531" r="27" fill="#2E8B66" fill-opacity=".12"/>
+<g stroke="#2E8B66" stroke-width="2.5" fill="none" stroke-linecap="round"><rect x="86" y="516" width="12" height="20" rx="6"/><path d="M81 529 a11 11 0 0 0 22 0 M92 540 v6"/><path class="wave w1" d="M108 522 q5 6 0 12"/><path class="wave w2" d="M113 518 q8 10 0 20"/></g>
+<text x="134" y="525" font-size="22" fill="#1E2B26" font-weight="700" text-anchor="start" >語音</text>
+<text x="134" y="555" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >按「說話」直接口述</text>
+<text x="134" y="576" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >Web Speech API（中文）</text>
+</g>
+<g class="stage" style="animation-delay:1.30s">
+<rect class="" x="50" y="625" width="300" height="118" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<circle cx="92" cy="671" r="27" fill="#2E8B66" fill-opacity=".12"/>
+<g stroke="#2E8B66" stroke-width="2.5" fill="none"><rect x="75" y="661" width="34" height="23" rx="4"/><path d="M85 661 l3 -5 h8 l3 5"/><circle cx="92" cy="672" r="6"/><rect class="flash" x="75" y="661" width="34" height="23" rx="4" fill="#2E8B66" stroke="none"/></g>
+<text x="134" y="665" font-size="22" fill="#1E2B26" font-weight="700" text-anchor="start" >拍照</text>
+<text x="134" y="695" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >手寫便條、聯絡簿</text>
+<text x="134" y="716" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >先縮到 1280px 再送</text>
+<rect x="254" y="641" width="109" height="25" rx="12" fill="#C4861C" fill-opacity="0.16" stroke="#C4861C" stroke-width="1.2"/>
+<text x="308.5" y="656" font-size="13" fill="#C4861C" font-weight="600" text-anchor="middle" >Skill 2</text>
+</g>
+<g class="stage" style="animation-delay:2.6s">
+<path d="M350 264 C375 264 370 470 350 470" stroke="#2E8B66" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<path d="M350 404 C375 404 370 470 350 470" stroke="#2E8B66" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<path d="M350 544 C375 544 370 470 350 470" stroke="#2E8B66" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<path d="M350 684 C375 684 370 470 350 470" stroke="#2E8B66" stroke-opacity=".35" stroke-width="2" fill="none"/>
+</g>
+<g class="stage" style="animation-delay:1.2s">
+<rect class="" x="380" y="205" width="330" height="210" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="380" y="223" width="5" height="174" rx="2.5" fill="#D65F4E"/>
+<g stroke="#D65F4E" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="M416 230 l14 5 v9 c0 9 -6 15 -14 18 c-8 -3 -14 -9 -14 -18 v-9z"/><path d="M410 246 l5 5 l8 -9" stroke-linecap="round"/></g>
+<text x="446" y="254" font-size="22" fill="#1E2B26" font-weight="700" text-anchor="start" >姓名去識別化</text>
+<text x="446" y="280" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >stripNames：名單上的姓名 → 同學</text>
+<rect x="398" y="298" width="294" height="96" rx="10" fill="#F5F8F6" stroke="#E1E8E4"/>
+<text x="414" y="330" font-size="16" fill="#9AABA3" font-weight="400" text-anchor="start" >原文：</text>
+<g><text x="464" y="330" font-size="17" fill="#1E2B26"><tspan class="nameA" fill="#D65F4E" font-weight="700">小明</tspan></text><text x="464" y="330" font-size="17" class="nameB" fill="#2E8B66" font-weight="700">同學</text><text x="504" y="330" font-size="17" fill="#1E2B26">又在講話，提醒兩次</text></g>
+<line class="strike" x1="462" y1="324" x2="500" y2="324" stroke="#D65F4E" stroke-width="2.5"/>
+<text x="414" y="372" font-size="15" fill="#2E8B66" font-weight="400" text-anchor="start" >→ 送給 AI 的只有「同學又在講話…」</text>
+</g>
+<g class="stage" style="animation-delay:1.45s">
+<rect class="" x="380" y="432" width="330" height="128" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="402" y="466" font-size="20" fill="#1E2B26" font-weight="700" text-anchor="start" >全組共用規則 RULES</text>
+<text x="402" y="494" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >學生一律稱「該生」，不寫姓名</text>
+<text x="402" y="515" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >只根據老師內容，不加推測</text>
+<text x="402" y="536" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >中性用語，不診斷、不貼標籤</text>
+</g>
+<g class="stage" style="animation-delay:1.7s">
+<rect class="" x="380" y="577" width="330" height="165" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="402" y="611" font-size="20" fill="#1E2B26" font-weight="700" text-anchor="start" >載入 Skill 提示詞</text>
+<text x="402" y="640" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >讀取 skills/各資料夾/SKILL.md</text>
+<text x="402" y="661" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >的 ```prompt 區塊，填入事件資料</text>
+<rect x="402" y="676" width="286" height="48" rx="8" fill="#D65F4E" fill-opacity=".08" stroke="#D65F4E" stroke-opacity=".5" stroke-dasharray="5 4"/>
+<text x="416" y="697" font-size="14" fill="#D65F4E" font-weight="400" text-anchor="start" >讀不到時：用網頁內建的</text>
+<text x="416" y="715" font-size="14" fill="#D65F4E" font-weight="400" text-anchor="start" >同內容備份，不會壞掉</text>
+</g>
+<g class="stage" style="animation-delay:1.6s">
+<rect class="" x="750" y="205" width="470" height="330" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="750" y="223" width="5" height="294" rx="2.5" fill="#C4861C"/>
+<circle class="pulse" cx="985.0" cy="335" r="95" fill="url(#core)"/>
+<circle class="spin" cx="985.0" cy="335" r="74" fill="none" stroke="#C4861C" stroke-width="2" stroke-dasharray="4 10" stroke-opacity=".8"/>
+<circle class="spin rev" cx="985.0" cy="335" r="58" fill="none" stroke="#C4861C" stroke-width="1.5" stroke-dasharray="40 14" stroke-opacity=".5"/>
+<circle cx="985.0" cy="335" r="44" fill="#FFFFFF" stroke="#C4861C" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="985.0" y="331" font-size="21" fill="#C4861C" font-weight="800" text-anchor="middle" >Gemini</text>
+<text x="985.0" y="353" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="middle" >Flash</text>
+<text x="770" y="257" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >pickModel：選最新</text>
+<text x="770" y="276" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >可用的 Flash 模型</text>
+<text x="770" y="238" font-size="15" fill="#1E2B26" font-weight="700" text-anchor="start" >自動選模型</text>
+<text x="1200" y="238" font-size="15" fill="#1E2B26" font-weight="700" text-anchor="end" >忙碌時自動重試</text>
+<text x="1200" y="257" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="end" >503 同模型重試 3 次</text>
+<text x="1200" y="276" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="end" >再換 2 個模型</text>
+<g transform="translate(1186 310)"><path class="spin fast" d="M-11 0 a11 11 0 1 1 3 7.6" fill="none" stroke="#C4861C" stroke-width="2.5" stroke-linecap="round"/></g>
+<text x="770" y="470" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >金鑰放在老師自己的瀏覽器</text>
+<text x="770" y="490" font-size="14" fill="#9AABA3" font-weight="400" text-anchor="start" >（不放在 GitHub）</text>
+<text x="1200" y="470" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="end" >Google 拒絕金鑰時</text>
+<text x="1200" y="490" font-size="14" fill="#9AABA3" font-weight="400" text-anchor="end" >直接顯示原因</text>
+<text x="985.0" y="522" font-size="14" fill="#C4861C" font-weight="400" text-anchor="middle" >Skill 3 回傳 JSON：節次・類型・處理方式・正式描述</text>
+</g>
+<g class="stage" style="animation-delay:2.0s">
+<text x="756" y="568" font-size="16" fill="#C4861C" font-weight="700" text-anchor="start" >記錄當下</text>
+<g class="skill" style="--c:#C4861C">
+<rect x="840" y="550" width="183" height="30" rx="15" fill="#C4861C" fill-opacity="0.15" stroke="#C4861C" stroke-width="1.5"/>
+<circle cx="855" cy="565" r="11" fill="#C4861C"/>
+<text x="855" y="570" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >3</text>
+<text x="873" y="571" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >事件分類・欄位擷取</text>
+</g>
+<g class="skill" style="--c:#C4861C">
+<rect x="840" y="588" width="228" height="30" rx="15" fill="#C4861C" fill-opacity="0.15" stroke="#C4861C" stroke-width="1.5"/>
+<circle cx="855" cy="603" r="11" fill="#C4861C"/>
+<text x="855" y="608" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >2</text>
+<text x="873" y="609" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >照片辨識（有照片才加入）</text>
+</g>
+<g class="skill" style="--c:#C4861C">
+<rect x="840" y="626" width="258" height="30" rx="15" fill="#C4861C" fill-opacity="0.15" stroke="#C4861C" stroke-width="1.5"/>
+<circle cx="855" cy="641" r="11" fill="#C4861C"/>
+<text x="855" y="646" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >1</text>
+<text x="873" y="647" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >文字潤飾（按「再潤飾一次」）</text>
+</g>
+<text x="756" y="690" font-size="16" fill="#3B78C2" font-weight="700" text-anchor="start" >事後產出</text>
+<g class="skill" style="--c:#3B78C2">
+<rect x="840" y="672" width="108" height="30" rx="15" fill="#3B78C2" fill-opacity="0.15" stroke="#3B78C2" stroke-width="1.5"/>
+<circle cx="855" cy="687" r="11" fill="#3B78C2"/>
+<text x="855" y="692" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >4</text>
+<text x="873" y="693" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >輔導紀錄</text>
+</g>
+<g class="skill" style="--c:#3B78C2">
+<rect x="972" y="672" width="108" height="30" rx="15" fill="#3B78C2" fill-opacity="0.15" stroke="#3B78C2" stroke-width="1.5"/>
+<circle cx="987" cy="687" r="11" fill="#3B78C2"/>
+<text x="987" y="692" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >5</text>
+<text x="1005" y="693" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >班級分析</text>
+</g>
+<g class="skill" style="--c:#3B78C2">
+<rect x="1104" y="672" width="108" height="30" rx="15" fill="#3B78C2" fill-opacity="0.15" stroke="#3B78C2" stroke-width="1.5"/>
+<circle cx="1119" cy="687" r="11" fill="#3B78C2"/>
+<text x="1119" y="692" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >6</text>
+<text x="1137" y="693" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >家長訊息</text>
+</g>
+</g>
+<g class="stage" style="animation-delay:2.3s">
+<rect class="blinkwarn" x="750" y="712" width="470" height="58" rx="10" fill="#D65F4E" fill-opacity=".08" stroke="#D65F4E" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="768" y="735" font-size="15" fill="#D65F4E" font-weight="600" text-anchor="start" >沒有金鑰或 AI 失敗 → 改用 rule-parse.js 關鍵字規則</text>
+<text x="768" y="758" font-size="15" fill="#D65F4E" font-weight="600" text-anchor="start" >自動判斷欄位，照樣能記錄（照片才需要 AI）</text>
+</g>
+<g class="stage" style="animation-delay:2.0s">
+<rect class="" x="1255" y="205" width="270" height="400" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="1255" y="223" width="5" height="364" rx="2.5" fill="#7458BF"/>
+<circle cx="1390.0" cy="262" r="34" fill="#7458BF" fill-opacity=".14"/>
+<g stroke="#7458BF" stroke-width="2.5" fill="none"><circle cx="1390.0" cy="256" r="7"/><path d="M1377.0 278 q13 -16 26 0"/></g>
+<text x="1390.0" y="326" font-size="20" fill="#1E2B26" font-weight="700" text-anchor="middle" >AI 只給建議</text>
+<text x="1390.0" y="352" font-size="20" fill="#7458BF" font-weight="700" text-anchor="middle" >老師做決定</text>
+<rect x="1277" y="377" width="20" height="20" rx="5" fill="none" stroke="#7458BF" stroke-width="2"/>
+<path class="tick t1" d="M1281 387 l5 5 l9 -10" fill="none" stroke="#2E8B66" stroke-width="3" stroke-linecap="round"/>
+<text x="1307" y="392" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >欄位、文字都能改</text>
+<rect x="1277" y="413" width="20" height="20" rx="5" fill="none" stroke="#7458BF" stroke-width="2"/>
+<path class="tick t2" d="M1281 423 l5 5 l9 -10" fill="none" stroke="#2E8B66" stroke-width="3" stroke-linecap="round"/>
+<text x="1307" y="428" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >老師先選的欄位</text>
+<text x="1307" y="448" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >AI 不會覆蓋</text>
+<rect x="1277" y="461" width="20" height="20" rx="5" fill="none" stroke="#7458BF" stroke-width="2"/>
+<path class="tick t3" d="M1281 471 l5 5 l9 -10" fill="none" stroke="#2E8B66" stroke-width="3" stroke-linecap="round"/>
+<text x="1307" y="476" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >照片和文字不同時</text>
+<text x="1307" y="496" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >以老師文字為準</text>
+<rect x="1277" y="509" width="20" height="20" rx="5" fill="none" stroke="#7458BF" stroke-width="2"/>
+<path class="tick t3" d="M1281 519 l5 5 l9 -10" fill="none" stroke="#2E8B66" stroke-width="3" stroke-linecap="round"/>
+<text x="1307" y="524" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >確認後才按「送出」</text>
+</g>
+<g class="stage" style="animation-delay:2.2s">
+<rect class="" x="1255" y="622" width="270" height="120" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<text x="1275" y="654" font-size="17" fill="#1E2B26" font-weight="700" text-anchor="start" >一筆紀錄包含</text>
+<text x="1275" y="680" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >時間・班級・座號・節次</text>
+<text x="1275" y="700" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >類型・描述・處理方式</text>
+<text x="1275" y="720" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >是否通知家長</text>
+</g>
+<g class="stage" style="animation-delay:2.2s">
+<rect class="" x="1560" y="205" width="320" height="175" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="1560" y="223" width="5" height="139" rx="2.5" fill="#3B78C2"/>
+<g stroke="#3B78C2" stroke-width="2.5" fill="none"><ellipse cx="1592" cy="229" rx="14" ry="5"/><path d="M1578 229 v20 a14 5 0 0 0 28 0 v-20 M1578 239 a14 5 0 0 0 28 0"/></g>
+<text x="1618" y="248" font-size="20" fill="#1E2B26" font-weight="700" text-anchor="start" >儲存（二選一）</text>
+<rect x="1576" y="268" width="288" height="44" rx="8" fill="#F5F8F6" stroke="#E1E8E4"/>
+<text x="1590" y="296" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >瀏覽器 localStorage</text>
+<text x="1852" y="296" font-size="13" fill="#5A6C65" font-weight="400" text-anchor="end" >預設</text>
+<rect x="1576" y="320" width="288" height="48" rx="8" fill="#F5F8F6" stroke="#3B78C2" stroke-opacity=".6"/>
+<text x="1590" y="340" font-size="15" fill="#1E2B26" font-weight="600" text-anchor="start" >Google 試算表（全組共用）</text>
+<text x="1590" y="360" font-size="13" fill="#5A6C65" font-weight="400" text-anchor="start" >Apps Script + 通行碼，同時寫入有鎖</text>
+</g>
+<g class="stage" style="animation-delay:2.40s">
+<rect class="" x="1560" y="400" width="320" height="104" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<circle cx="1586" cy="430" r="13" fill="#3B78C2"/>
+<text x="1586" y="435" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >6</text>
+<text x="1610" y="437" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >紀錄列表</text>
+<text x="1580" y="466" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >篩選座號、類型</text>
+<text x="1580" y="487" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >Skill 6 擬家長訊息草稿</text>
+</g>
+<g class="stage" style="animation-delay:2.60s">
+<rect class="" x="1560" y="520" width="320" height="104" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<circle cx="1586" cy="550" r="13" fill="#3B78C2"/>
+<text x="1586" y="555" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >4</text>
+<text x="1610" y="557" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >正式輔導紀錄</text>
+<text x="1580" y="586" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >程式先排好事件經過</text>
+<text x="1580" y="607" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >Skill 4 依 ABC + PBIS 寫觀察與建議</text>
+</g>
+<g class="stage" style="animation-delay:2.80s">
+<rect class="" x="1560" y="640" width="320" height="104" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<circle cx="1586" cy="670" r="13" fill="#3B78C2"/>
+<text x="1586" y="675" font-size="14" fill="#FFFFFF" font-weight="800" text-anchor="middle" >5</text>
+<text x="1610" y="677" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >統計</text>
+<text x="1580" y="706" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >時段、類型長條圖</text>
+<text x="1580" y="727" font-size="14" fill="#5A6C65" font-weight="400" text-anchor="start" >Skill 5 只送統計數字與座號</text>
+<rect class="bar" style="animation-delay:0.0s" x="1770" y="660" width="90" height="8" rx="4" fill="#3B78C2" fill-opacity="0.9"/>
+<rect class="bar" style="animation-delay:0.2s" x="1770" y="673" width="60" height="8" rx="4" fill="#3B78C2" fill-opacity="0.65"/>
+<rect class="bar" style="animation-delay:0.4s" x="1770" y="686" width="38" height="8" rx="4" fill="#3B78C2" fill-opacity="0.4"/>
+</g>
+<g class="stage" style="animation-delay:3.0s">
+<rect x="900" y="805" width="520" height="30" rx="15" fill="#FFFFFF" stroke="#C4861C" stroke-opacity=".6" filter="url(#shadow)"/>
+<text x="1160" y="826" font-size="15" fill="#C4861C" font-weight="600" text-anchor="middle" >Skill 4・5・6 也會先去識別化，才送給 AI</text>
+</g>
+<g class="stage" style="animation-delay:3.3s"><circle cx="686" cy="232" r="12" fill="#8A5A2B"/><text x="686" y="237" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">A</text></g>
+<g class="stage" style="animation-delay:3.3s"><circle cx="686" cy="604" r="12" fill="#8A5A2B"/><text x="686" y="609" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">B</text></g>
+<g class="stage" style="animation-delay:3.3s"><circle cx="1500" cy="232" r="12" fill="#8A5A2B"/><text x="1500" y="237" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">B</text></g>
+<g class="stage" style="animation-delay:3.3s"><circle cx="1745" cy="550" r="12" fill="#8A5A2B"/><text x="1745" y="555" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">C</text></g>
+<g class="stage" style="animation-delay:3.3s"><circle cx="1771" cy="550" r="12" fill="#8A5A2B"/><text x="1771" y="555" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">D</text></g>
+<g class="stage" style="animation-delay:3.3s"><circle cx="1662" cy="670" r="12" fill="#8A5A2B"/><text x="1662" y="675" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">D</text></g>
+<g class="stage" style="animation-delay:3.3s"><circle cx="1688" cy="670" r="12" fill="#8A5A2B"/><text x="1688" y="675" font-size="14" font-weight="800" fill="#FFFFFF" text-anchor="middle">E</text></g>
+<g class="stage" style="animation-delay:3.3s">
+<text x="60" y="885" font-size="22" fill="#1E2B26" font-weight="700" text-anchor="start" >理論依據</text>
+<text x="160" y="885" font-size="15" fill="#9AABA3" font-weight="400" text-anchor="start" >設計背後的學理（字母標記對應上方步驟）</text>
+<rect x="60" y="905" width="344" height="176" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="60" y="905" width="344" height="6" rx="3" fill="#8A5A2B" fill-opacity=".85"/>
+<circle cx="90" cy="943" r="15" fill="#8A5A2B"/>
+<text x="90" y="949" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle" >A</text>
+<text x="116" y="950" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >去識別化</text>
+<text x="82" y="984" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >送 AI 前把姓名換成「同學」，</text>
+<text x="82" y="1007" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >Skill 5 只送統計數字與座號；</text>
+<text x="82" y="1030" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >保留任務需要的資訊、弱化細節</text>
+<text x="82" y="1062" font-size="14" fill="#8A5A2B" font-weight="600" text-anchor="start" font-style="italic">Stinar et al. (2024)</text>
+<rect x="422" y="905" width="344" height="176" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="422" y="905" width="344" height="6" rx="3" fill="#8A5A2B" fill-opacity=".85"/>
+<circle cx="452" cy="943" r="15" fill="#8A5A2B"/>
+<text x="452" y="949" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle" >B</text>
+<text x="478" y="950" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >人機協作・提示工程</text>
+<text x="444" y="984" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >提示詞寫成 SKILL.md 統一管理，</text>
+<text x="444" y="1007" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >AI 只給建議，老師確認才送出；</text>
+<text x="444" y="1030" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >高風險領域仍需要人類把關</text>
+<text x="444" y="1062" font-size="14" fill="#8A5A2B" font-weight="600" text-anchor="start" font-style="italic">Ben yahia et al. (2026)</text>
+<rect x="784" y="905" width="344" height="176" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="784" y="905" width="344" height="6" rx="3" fill="#8A5A2B" fill-opacity=".85"/>
+<circle cx="814" cy="943" r="15" fill="#8A5A2B"/>
+<text x="814" y="949" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle" >C</text>
+<text x="840" y="950" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >ABC 行為分析</text>
+<text x="806" y="984" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >Skill 4 依「前因 → 行為 → 結果」</text>
+<text x="806" y="1007" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >整理學生的行為模式，</text>
+<text x="806" y="1030" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >作為輔導紀錄的觀察架構</text>
+<text x="806" y="1062" font-size="14" fill="#8A5A2B" font-weight="600" text-anchor="start" font-style="italic">Idaho SESTA (2022)</text>
+<rect x="1146" y="905" width="344" height="176" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="1146" y="905" width="344" height="6" rx="3" fill="#8A5A2B" fill-opacity=".85"/>
+<circle cx="1176" cy="943" r="15" fill="#8A5A2B"/>
+<text x="1176" y="949" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle" >D</text>
+<text x="1202" y="950" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >正向行為支持 PBIS</text>
+<text x="1168" y="984" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >Skill 4 提出預防與正向建議；</text>
+<text x="1168" y="1007" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >Skill 5 依三級預防的觀念，</text>
+<text x="1168" y="1030" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >先全班做法、再個別學生</text>
+<text x="1168" y="1062" font-size="14" fill="#8A5A2B" font-weight="600" text-anchor="start" font-style="italic">謝宜秦（2025）</text>
+<rect x="1508" y="905" width="344" height="176" rx="16" fill="#FFFFFF" stroke="#E1E8E4" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="1508" y="905" width="344" height="6" rx="3" fill="#8A5A2B" fill-opacity=".85"/>
+<circle cx="1538" cy="943" r="15" fill="#8A5A2B"/>
+<text x="1538" y="949" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle" >E</text>
+<text x="1564" y="950" font-size="19" fill="#1E2B26" font-weight="700" text-anchor="start" >資料導向決策</text>
+<text x="1530" y="984" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >統計頁與 Skill 5 用數據找出</text>
+<text x="1530" y="1007" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >時段與類型的規律，取代印象；</text>
+<text x="1530" y="1030" font-size="15" fill="#5A6C65" font-weight="400" text-anchor="start" >紀錄當下結構化，減輕老師負擔</text>
+<text x="1530" y="1062" font-size="14" fill="#8A5A2B" font-weight="600" text-anchor="start" font-style="italic">陳文正（2026）</text>
+</g>
+<g class="stage" style="animation-delay:3.6s">
+<text x="60" y="1135" font-size="22" fill="#1E2B26" font-weight="700" text-anchor="start" >範例：一筆紀錄的旅程</text>
+<text x="330" y="1135" font-size="15" fill="#9AABA3" font-weight="400" text-anchor="start" >（以下依序亮起，循環播放）</text>
+<rect x="60" y="1155" width="344" height="120" rx="14" fill="#FFFFFF" filter="url(#shadow)"/>
+<rect class="step" style="animation-delay:0.0s" x="60" y="1155" width="344" height="120" rx="14" fill="#2E8B66" stroke="#2E8B66" stroke-width="2.5"/>
+<circle class="stepdot" style="animation-delay:0.0s" cx="82" cy="1182" r="7" fill="#2E8B66"/>
+<text x="98" y="1189" font-size="18" fill="#2E8B66" font-weight="700" text-anchor="start" >1 老師輸入</text>
+<text x="80" y="1225" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >語音：「小明又在講話，</text>
+<text x="80" y="1249" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >提醒兩次」</text>
+<path d="M406 1215 h14" stroke="#9AABA3" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="422" y="1155" width="344" height="120" rx="14" fill="#FFFFFF" filter="url(#shadow)"/>
+<rect class="step" style="animation-delay:2.5s" x="422" y="1155" width="344" height="120" rx="14" fill="#D65F4E" stroke="#D65F4E" stroke-width="2.5"/>
+<circle class="stepdot" style="animation-delay:2.5s" cx="444" cy="1182" r="7" fill="#D65F4E"/>
+<text x="460" y="1189" font-size="18" fill="#D65F4E" font-weight="700" text-anchor="start" >2 去識別化</text>
+<text x="442" y="1225" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >「同學又在講話，</text>
+<text x="442" y="1249" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >提醒兩次」</text>
+<path d="M768 1215 h14" stroke="#9AABA3" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="784" y="1155" width="344" height="120" rx="14" fill="#FFFFFF" filter="url(#shadow)"/>
+<rect class="step" style="animation-delay:5.0s" x="784" y="1155" width="344" height="120" rx="14" fill="#C4861C" stroke="#C4861C" stroke-width="2.5"/>
+<circle class="stepdot" style="animation-delay:5.0s" cx="806" cy="1182" r="7" fill="#C4861C"/>
+<text x="822" y="1189" font-size="18" fill="#C4861C" font-weight="700" text-anchor="start" >3 AI 整理（Skill 3）</text>
+<text x="804" y="1225" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >類型：上課講話　處理：口頭提醒</text>
+<text x="804" y="1249" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >「該生上課時再次與同學交談…」</text>
+<path d="M1130 1215 h14" stroke="#9AABA3" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1146" y="1155" width="344" height="120" rx="14" fill="#FFFFFF" filter="url(#shadow)"/>
+<rect class="step" style="animation-delay:7.5s" x="1146" y="1155" width="344" height="120" rx="14" fill="#7458BF" stroke="#7458BF" stroke-width="2.5"/>
+<circle class="stepdot" style="animation-delay:7.5s" cx="1168" cy="1182" r="7" fill="#7458BF"/>
+<text x="1184" y="1189" font-size="18" fill="#7458BF" font-weight="700" text-anchor="start" >4 老師確認</text>
+<text x="1166" y="1225" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >檢查、修改欄位和文字</text>
+<text x="1166" y="1249" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >確認無誤 → 送出</text>
+<path d="M1492 1215 h14" stroke="#9AABA3" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1508" y="1155" width="344" height="120" rx="14" fill="#FFFFFF" filter="url(#shadow)"/>
+<rect class="step" style="animation-delay:10.0s" x="1508" y="1155" width="344" height="120" rx="14" fill="#3B78C2" stroke="#3B78C2" stroke-width="2.5"/>
+<circle class="stepdot" style="animation-delay:10.0s" cx="1530" cy="1182" r="7" fill="#3B78C2"/>
+<text x="1546" y="1189" font-size="18" fill="#3B78C2" font-weight="700" text-anchor="start" >5 儲存與產出</text>
+<text x="1528" y="1225" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >試算表多一列、統計 +1</text>
+<text x="1528" y="1249" font-size="15" fill="#1E2B26" font-weight="400" text-anchor="start" >可產生輔導紀錄、家長訊息</text>
+</g>
+</svg>
