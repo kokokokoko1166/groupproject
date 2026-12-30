@@ -2,7 +2,9 @@
 
 > 為因應教育現場的多種變化，除了立即記下關鍵行為外，事後更需要有工具可協助一鍵整理成正式的輔導紀錄。
 
-🔗 **Web App 網址：** https://kokokokoko1166.github.io/groupproject/ （⚠️ 待確認：請到 Repo 的 Settings → Pages 確認已開啟，Branch 選 `main`、資料夾選 `/ (root)`）
+🔗 **Web App 網址：** https://kokokokoko1166.github.io/groupproject/
+
+📊 **網頁版簡報：** https://kokokokoko1166.github.io/groupproject/showcase/
 
 ## 組員與 Skill 分工
 
@@ -41,6 +43,20 @@
 > **當下 10 秒記下事件，事後一鍵整理成正式輔導紀錄。**
 
 老師只要用**拍照、說話或隨手打字**記下事件，由 AI 整理成正式的紀錄文字，確認後送出即可。
+
+### 系統動力學：問題為什麼越滾越大
+
+我們用系統動力學的因果迴路圖（causal loop diagram）說明老師面對的問題。「＋」表示兩者一起變多，「−」表示一個變多、另一個變少。
+
+<img src="docs/screenshots/系統動力學.gif" width="720" alt="系統動力學因果迴路圖：依序顯示惡性循環、AI 加進來、良性循環">
+
+1. **惡性循環（R）**：學生事件變多 → 老師工作量變大 → 紀錄完整度下降 → 看不出行為規律 → 來不及提早預防 → 學生事件又變多。
+2. **AI 加進來**：
+   - **AI 整理紀錄（Skill 1、2、3）**讓老師工作量變少（−），老師有時間把紀錄記完整。
+   - **AI 班級分析（Skill 5）**幫老師看出行為規律（＋），可以提早預防。
+3. **良性循環**：老師變輕鬆、紀錄變完整、看得出規律、來得及預防，學生事件慢慢變少。
+
+> 這張圖以 SVG 繪製，互動版在[網頁版簡報](https://kokokokoko1166.github.io/groupproject/showcase/#4)第 4 頁。
 
 
 ## 二、多模態介面
@@ -99,11 +115,12 @@
 | 層級 | 技術 | 狀態 |
 |---|---|---|
 | 前端網頁 | HTML／CSS／JavaScript（單一檔案 `index.html`），部署在 GitHub Pages | ✅ 完成 |
-| AI Skills | 6 個 `skills/*/SKILL.md`，網頁開啟時讀取其中的提示詞 | ✅ 完成，待實際金鑰測試 |
+| AI Skills | 6 個 `skills/*/SKILL.md`，網頁開啟時讀取其中的提示詞 | ✅ 完成，已用真實金鑰測試 |
 | AI 模型 | Google Gemini API（自動選用可用的 Flash 模型，支援圖片輸入與 JSON 輸出） | ✅ 完成 |
 | 語音輸入 | 瀏覽器內建 Web Speech API | ✅ 完成 |
-| 資料儲存 | Google 試算表（全組共用）；未連線時存在瀏覽器（localStorage） | ✅ 完成，待實際部署 |
-| 後台 API | Google Apps Script（`apps-script/Code.gs`）：讀取學生名單、事件類型、紀錄；新增、刪除紀錄；通行碼保護 | ✅ 完成，待實際部署 |
+| 資料儲存 | Google 試算表（全組共用）；未連線時存在瀏覽器（localStorage） | ✅ 完成，已部署 |
+| 後台 API | Google Apps Script（`apps-script/Code.gs`）：讀取學生名單、事件類型、紀錄；新增、刪除紀錄；通行碼保護 | ✅ 完成，已部署 |
+| 圖形（SVG） | 系統動力學因果迴路圖、[系統完整機制圖](showcase/mechanism.svg)、簡報裡的像素人物與動畫都以 SVG 繪製 | ✅ 完成 |
 
 ### Skill 格式
 
