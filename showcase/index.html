@@ -1081,16 +1081,16 @@ body.modal #road{opacity:0;pointer-events:none}
         '<g transform="translate(0 285)"><g class="a run">' + teacher({ arms: 'run', mouth: 'open', run: true, sweat: true }) +
         '<g transform="translate(118 112) rotate(-12)"><rect width="46" height="36" rx="4" fill="#4DA3FF" stroke="' + INK + '" stroke-width="4"/></g></g></g>';
     } },
-    { cap: '✨ 有了我們的系統：說一句話，10 秒記好！', ms: 4400, c: '#3DCC9A', t: '10 秒記好', svg: function () {
+    { cap: '✨ 有了我們的系統：點一點，10 秒記好！', ms: 4400, c: '#3DCC9A', t: '10 秒記好', svg: function () {
       let rays = ''; for (let i = 0; i < 12; i++) rays += '<path d="M0 0 L' + (Math.cos(i * Math.PI / 6) * 700).toFixed(0) + ' ' + (Math.sin(i * Math.PI / 6) * 700).toFixed(0) + ' L' + (Math.cos(i * Math.PI / 6 + .18) * 700).toFixed(0) + ' ' + (Math.sin(i * Math.PI / 6 + .18) * 700).toFixed(0) + 'z" fill="#FFE7A6"/>';
       return '<rect width="1100" height="620" fill="#FFF6D8"/><g transform="translate(550 330)"><g class="a rays">' + rays + '</g></g>' +
         '<ellipse cx="310" cy="426" rx="70" ry="12" fill="#E8C77A"/>' + '<g transform="translate(250 220)"><g class="a bob">' + teacher({ arms: 'yay', mouth: 'grin' }) + '</g></g>' +
         '<g class="a grow" style="--dl:.2s" transform="translate(560 120)"><rect width="300" height="420" rx="36" fill="' + INK + '"/><rect x="14" y="16" width="272" height="388" rx="26" fill="#fff"/>' +
         '<rect x="14" y="16" width="272" height="70" rx="26" fill="#2F6B5A"/><text x="150" y="62" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">學生事件紀錄</text>' +
-        '<g class="a type" style="--dl:.9s"><rect x="34" y="110" width="232" height="66" rx="14" fill="#F1F1F7" stroke="' + INK + '" stroke-width="3"/><text x="50" y="150" font-size="20" font-weight="700" fill="' + INK + '">🎤 小明推人，談過了</text></g>' +
-        '<g class="a pp" style="--dl:2s"><rect x="34" y="196" width="232" height="128" rx="14" fill="#E9FFF6" stroke="' + INK + '" stroke-width="3"/><text x="50" y="230" font-size="18" font-weight="900" fill="#1E8A63">✨ AI 已整理</text>' +
-        '<text x="50" y="262" font-size="16" font-weight="700" fill="' + INK + '">類型：同學衝突</text><text x="50" y="290" font-size="16" font-weight="700" fill="' + INK + '">處理：個別談話</text><text x="50" y="314" font-size="14" fill="#5D5D74">「該生與同學發生推擠…」</text></g>' +
-        '<g class="a pp" style="--dl:2.8s"><rect x="34" y="340" width="232" height="46" rx="14" fill="#9B7BFF" stroke="' + INK + '" stroke-width="3"/><text x="150" y="370" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">✓ 老師確認送出</text></g></g>' +
+        '<g class="a type" style="--dl:.9s"><rect x="34" y="110" width="232" height="66" rx="14" fill="#F1F1F7" stroke="' + INK + '" stroke-width="3"/><text x="50" y="150" font-size="20" font-weight="700" fill="' + INK + '">👆 1 號 小明</text></g>' +
+        '<g class="a pp" style="--dl:2s"><rect x="34" y="196" width="232" height="128" rx="14" fill="#E9FFF6" stroke="' + INK + '" stroke-width="3"/><text x="50" y="230" font-size="18" font-weight="900" fill="#1E8A63">👆 點一點就選好</text>' +
+        '<text x="50" y="262" font-size="16" font-weight="700" fill="' + INK + '">類型：同學衝突</text><text x="50" y="290" font-size="16" font-weight="700" fill="' + INK + '">處理：個別談話</text><text x="50" y="314" font-size="16" font-weight="700" fill="' + INK + '">節次：第三節</text></g>' +
+        '<g class="a pp" style="--dl:2.8s"><rect x="34" y="340" width="232" height="46" rx="14" fill="#9B7BFF" stroke="' + INK + '" stroke-width="3"/><text x="150" y="370" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">✓ 送出</text></g></g>' +
         '<g class="a pp" style="--dl:3.2s" transform="translate(900 120)"><path d="M0 -30 l9 21 l23 2 l-17 15 l5 22 l-20 -12 l-20 12 l5 -22 l-17 -15 l23 -2z" fill="#FFC94A" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/></g>';
     } }
   ];
