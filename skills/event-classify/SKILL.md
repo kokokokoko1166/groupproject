@@ -2,7 +2,7 @@
 name: event-classify
 description: 從老師的學生行為事件描述中，判斷事件類型、節次、處理方式與是否通知家長，並產生正式紀錄文字，輸出固定格式的 JSON。當需要把一段學生事件描述轉成結構化紀錄、自動填寫事件紀錄表欄位時使用。
 metadata:
-  author: "柯旻儀"
+  author: "柯旻儀 T11555106"
   version: "1.3"
 ---
 
